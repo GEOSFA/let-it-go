@@ -1,2 +1,2 @@
 # let-it-go
-A game about human relationships and the shift between stagnation and growth that allows you to see events from different prespectives. Choices set the tone and the direction, so, just a tiny change can go a long way in the future.
+A game about human attachment in relationships and situations. Shift between stagnation and growth, while talking to yourself and figure out different perspectives and how a tiny change can go a long way in the future.
