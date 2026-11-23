@@ -1,0 +1,85 @@
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+
+public class UIManager : MonoBehaviour
+{
+    [SerializeField] private DialogueUIManager backgroundDialogue;
+    [SerializeField] private DialogueUIManager mainDialogue;
+    [SerializeField] private DialogueUIManager cutsceneDialogue;
+
+    private InputAction continueAction;
+    private InputAction submitAction;
+
+
+    void Start()
+    {
+        GameManager.Instance.GetDialogueEvents().onDialogueText += ActivateDialogue;
+        continueAction = InputSystem.actions.FindAction("UI/Continue");
+        continueAction.Enable();
+        submitAction = InputSystem.actions.FindAction("UI/Submit");
+        submitAction.Enable();
+    }
+
+
+    void Update()
+    {
+        Transform continueBtnIndication = backgroundDialogue.transform.Find("Continue");
+        if (continueAction.WasPressedThisFrame())
+        {
+            if (continueBtnIndication != null && continueBtnIndication.gameObject.activeSelf)
+            {
+                GameManager.Instance.GetDialogueEvents().Continue();
+            }
+            else if (mainDialogue.transform.Find("Continue") != null && mainDialogue.transform.Find("Continue").gameObject.activeSelf)
+            {
+                GameManager.Instance.GetDialogueEvents().Continue();
+            }
+            else if (cutsceneDialogue.transform.Find("Continue") != null && cutsceneDialogue.transform.Find("Continue").gameObject.activeSelf)
+            {
+                GameManager.Instance.GetDialogueEvents().Continue();
+            }
+        }
+    }
+
+
+    private void ActivateDialogue(string knotName, string dialogueLine, DialogueLabel dialogueLabel, string speaker, string responder)
+    {
+        if (knotName == "introUnknownVoice")
+        {
+            backgroundDialogue.transform.Find("Continue").gameObject.SetActive(false);
+            ActivateCutsceneDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
+        }
+        else if (knotName == "disclaimer" || knotName == "introSelf")
+        {
+            ActivateCutsceneDialogue(false);
+            ActivateBackgroundDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
+        }
+        else
+        {
+            ActivateBackgroundDialogue(false);
+            ActivateCutsceneDialogue(false);
+            ActivateMainDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
+
+        }
+    }
+
+    public void ActivateBackgroundDialogue(bool activate, string knotName = "", string dialogueLine = "", DialogueLabel dialogueLabel = DialogueLabel.Speaker, string speaker = "", string responder = "")
+    {
+        if (activate) backgroundDialogue.BuildOrUpdate(knotName, dialogueLine, dialogueLabel, speaker, responder);
+        backgroundDialogue.gameObject.SetActive(activate);
+    }
+
+    public void ActivateMainDialogue(bool activate, string knotName = "", string dialogueLine = "", DialogueLabel dialogueLabel = DialogueLabel.Speaker, string speaker = "", string responder = "")
+    {
+        if (activate) mainDialogue.BuildOrUpdate(knotName, dialogueLine, dialogueLabel, speaker, responder);
+        mainDialogue.gameObject.SetActive(activate);
+    }
+
+    public void ActivateCutsceneDialogue(bool activate, string knotName = "", string dialogueLine = "", DialogueLabel dialogueLabel = DialogueLabel.Speaker, string speaker = "", string responder = "")
+    {
+        if (activate) cutsceneDialogue.BuildOrUpdate(knotName, dialogueLine, dialogueLabel, speaker, responder);
+        cutsceneDialogue.gameObject.SetActive(activate);
+    }
+}

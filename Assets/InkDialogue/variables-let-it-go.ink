@@ -1,0 +1,14 @@
+VAR lifeFactor = ""
+VAR familyActive = true
+VAR loveActive = true
+VAR educationActive = true
+VAR careerActive = true
+VAR friendshipActive = true
+VAR speaker = "Self"
+VAR responder = "Unknown Voice"
+VAR dialogueLabel = ""
+VAR currentTimelinePoint = 0
+VAR minNegativeValue = -4
+VAR stagGrowthVal = 1
+VAR bond = ""
+VAR chain = "all"
