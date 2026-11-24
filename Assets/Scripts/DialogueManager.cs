@@ -4,10 +4,15 @@ using UnityEngine.SceneManagement;
 
 public class DialogueManager : MonoBehaviour
 {
+    public static DialogueManager Instance;
     [Header("Ink Story")]
     [SerializeField] private TextAsset inkJson;
     private Story story;
     private string currentknotName;
+    private string dialogueLine;
+    private DialogueLabel dialogueLabel;
+    private string speaker;
+    private string responder;
 
     void OnDisable()
     {
@@ -18,7 +23,11 @@ public class DialogueManager : MonoBehaviour
 
     void Awake()
     {
+        // Make sure there is only one instance of GameManager
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
         story = new Story(inkJson.text);
+        DontDestroyOnLoad(gameObject);
     }
 
     void Start()
@@ -52,24 +61,14 @@ public class DialogueManager : MonoBehaviour
         // canContinue = true: another line of text, a divert, or a tag
         // canContinue = false: choices or end
         {
-            string dialogueLine = story.Continue();
+            // Read next line
+            dialogueLine = story.Continue();
             // read the following variables from ink: dialogueLabel, speaker, responder
-            DialogueLabel dialogueLabel = (string)story.variablesState["dialogueLabel"] == "speaker" ? DialogueLabel.Speaker : DialogueLabel.Responder;
-            string speaker = (string)story.variablesState["speaker"];
-            string responder = (string)story.variablesState["responder"];
-            // lines that only contain tags / guides for Unity: return empty of whitespace string "" or \n
-            // UI shouldn't be presented then or updated
-            if (!string.IsNullOrWhiteSpace(dialogueLine))
-            {
-                string path = story.state.currentPathString;
-                string knotName = !string.IsNullOrEmpty(path) ? path.Split('.')[0] : currentknotName;
-                currentknotName = knotName;
-                Debug.Log("in Knot: " + knotName);
-                // inform UI: update UI or if not already active, activate it
-                GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder);
-            }
-            Debug.Log(dialogueLine);
-
+            dialogueLabel = (string)story.variablesState["dialogueLabel"] == "speaker" ? DialogueLabel.Speaker : DialogueLabel.Responder;
+            speaker = (string)story.variablesState["speaker"];
+            responder = (string)story.variablesState["responder"];
+            currentknotName = (string)story.variablesState["currentKnot"];
+            Debug.Log("in Knot: " + currentknotName);
             // check for tags: they might trigger other events accordingly
             // story.currentTags: holds the tags for the single most recent line
             // do the stuff the tags say
@@ -77,9 +76,17 @@ public class DialogueManager : MonoBehaviour
             {
                 HandleTag(tag, dialogueLine, dialogueLabel, speaker, responder);
             }
-
+            // lines that only contain tags / guides for Unity: return empty of whitespace string "" or \n
+            // UI shouldn't be presented then or updated
+            if (!string.IsNullOrWhiteSpace(dialogueLine))
+            {
+                // update text on UI
+                GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder);
+            }
+            Debug.Log(dialogueLine);
             // continue the story
         }
+        Debug.Log("BEFORE ExitDialogueOrChoice()");
         ExitDialogueOrChoice();
     }
 
@@ -91,14 +98,11 @@ public class DialogueManager : MonoBehaviour
             // inform UI: enable choice UI
             Debug.Log("Choices: " + story.currentChoices.Count);
             GameManager.Instance.GetDialogueEvents().DialogueChoices(story.currentChoices);
-            // re-enter dialogue the dialogue event
-            // ContinueOrExitStory();
         }
         else
         {
             // exit 
             Debug.Log("Exiting Line Dialogue");
-
             // inform GameManager to inform UI: disable dialogue UI
         }
     }
@@ -106,17 +110,19 @@ public class DialogueManager : MonoBehaviour
     private void ChoiceSelected(int index)
     {
         story.ChooseChoiceIndex(index);
+        Debug.Log("CHOICE MADE: " + index);
         ContinueOrExitStory();
     }
 
     private void HandleTag(string tag, string dialogueLine, DialogueLabel dialogueLabel, string speaker, string responder)
     {
-        Debug.Log("TAG: " + tag);
+        Debug.Log("TAG: " + tag + ", total tags: " + story.currentTags.Count);
         string[] code = tag.Split(": ");
         if (code[0] == "SCENE")
         {
             if (code[1] == "LOAD")
             {
+                SceneManager.sceneLoaded += OnSceneLoaded;
                 SceneManager.LoadScene(code[2]);
             }
             else if (code[1] == "UNLOAD")
@@ -129,5 +135,12 @@ public class DialogueManager : MonoBehaviour
             // inform UI: update UI or if not already active, activate it
             GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder);
         }
+    }
+
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        ContinueOrExitStory();
     }
 }

@@ -11,6 +11,7 @@ public class DialogueUIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI dialogueTxt;
     [SerializeField] private Transform dialogueBg;
     [SerializeField] private Transform choicesTransform;
+    [SerializeField] private GameObject choiceBtnPrefab;
     [SerializeField] private Transform leftSprite;
     [SerializeField] private Transform rightSprite;
     [SerializeField] private Transform emoteIconLeft;
@@ -89,13 +90,20 @@ public class DialogueUIManager : MonoBehaviour
         if (continueBtnIndication != null)
         { continueBtnIndication.gameObject.SetActive(true); }
         bool isSpeaker = dialogueLabel == DialogueLabel.Speaker;
-        if (knotName != "disclaimer")
+        if (dialogueType == DialogueType.Background || dialogueType == DialogueType.Cutscene)
         {
-            dialogueTxt.text = isSpeaker ? speaker + ": " + text : responder + ": " + text;
+            if (knotName != "disclaimer")
+            {
+                dialogueTxt.text = isSpeaker ? speaker + ": " + text : responder + ": " + text;
+            }
+            else // Disclaimer | No speaker
+            {
+                dialogueTxt.text = text;
+            }
         }
-        else
+        else if (dialogueType == DialogueType.Main)
         {
-            dialogueTxt.text = text;
+            dialogueTxt.text += "\n\n" + responder + ": " + text;
         }
         if (dialogueType == DialogueType.Cutscene)
         {
@@ -123,23 +131,27 @@ public class DialogueUIManager : MonoBehaviour
             choicesTransform.gameObject.SetActive(true);
             foreach (Choice choice in choices)
             {
-                GameObject btnObj = TMP_DefaultControls.CreateButton(new TMP_DefaultControls.Resources());
-                btnObj.transform.SetParent(choicesTransform, false);
-                TextMeshProUGUI label = btnObj.transform.Find("Text (TMP)").GetComponent<TextMeshProUGUI>();
+                GameObject btnObj = Instantiate(choiceBtnPrefab, choicesTransform);
+                TextMeshProUGUI label = btnObj.GetComponentInChildren<TextMeshProUGUI>();
                 if (label != null)
                 {
                     label.text = choice.text;
                 }
                 Button btn = btnObj.GetComponent<Button>();
-                btn.onClick.AddListener(() => OnChoiceSelected(choice.index));
+                btn.onClick.AddListener(() => OnChoiceSelected(choice.index, choice.text));
             }
         }
 
         // Cuscene Type doesn't have choices
     }
 
-    private void OnChoiceSelected(int choiceIndex)
+    private void OnChoiceSelected(int choiceIndex, string choiceTxt)
     {
+        if (dialogueType == DialogueType.Main)
+        {
+            dialogueTxt.text += "\n" + "Self: " + choiceTxt;
+        }
+
         HideChoices();
         GameManager.Instance.GetDialogueEvents().ChoiceSelected(choiceIndex);
         Debug.Log("Clicked !");

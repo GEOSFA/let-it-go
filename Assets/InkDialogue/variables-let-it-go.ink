@@ -1,3 +1,4 @@
+VAR currentKnot = ""
 VAR lifeFactor = ""
 VAR familyActive = true
 VAR loveActive = true

@@ -5,21 +5,25 @@ using UnityEngine.InputSystem.UI;
 
 public class UIManager : MonoBehaviour
 {
+    public static UIManager Instance;
     [SerializeField] private DialogueUIManager backgroundDialogue;
     [SerializeField] private DialogueUIManager mainDialogue;
     [SerializeField] private DialogueUIManager cutsceneDialogue;
 
     private InputAction continueAction;
-    private InputAction submitAction;
 
-
+    void Awake()
+    {
+        // Make sure there is only one instance of GameManager
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
+        DontDestroyOnLoad(gameObject);
+    }
     void Start()
     {
         GameManager.Instance.GetDialogueEvents().onDialogueText += ActivateDialogue;
         continueAction = InputSystem.actions.FindAction("UI/Continue");
         continueAction.Enable();
-        submitAction = InputSystem.actions.FindAction("UI/Submit");
-        submitAction.Enable();
     }
 
 
@@ -29,10 +33,6 @@ public class UIManager : MonoBehaviour
         if (continueAction.WasPressedThisFrame())
         {
             if (continueBtnIndication != null && continueBtnIndication.gameObject.activeSelf)
-            {
-                GameManager.Instance.GetDialogueEvents().Continue();
-            }
-            else if (mainDialogue.transform.Find("Continue") != null && mainDialogue.transform.Find("Continue").gameObject.activeSelf)
             {
                 GameManager.Instance.GetDialogueEvents().Continue();
             }
