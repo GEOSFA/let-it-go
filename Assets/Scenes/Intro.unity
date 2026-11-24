@@ -321,20 +321,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 176230990}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67cecf8ccfc08814bbd5e906b87880a0, type: 3}
+  m_Script: {fileID: 11500000, guid: 07d8e6a608077214399b195082f774d7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueUIManager
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneDialogueUIManager
   dialogueType: 2
   dialogueTxt: {fileID: 1788606453}
   dialogueBg: {fileID: 1376985707}
-  choicesTransform: {fileID: 0}
-  choiceBtnPrefab: {fileID: 0}
   leftSprite: {fileID: 57026422}
   rightSprite: {fileID: 94268496}
   emoteIconLeft: {fileID: 695727207}
   emoteIconRight: {fileID: 510312825}
   continueBtnIndication: {fileID: 860966388}
-  dialogueManager: {fileID: 951466769}
 --- !u!1 &184782576
 GameObject:
   m_ObjectHideFlags: 0
@@ -2019,7 +2016,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   backgroundDialogue: {fileID: 1285950819}
-  mainDialogue: {fileID: 1653786562}
+  mainDialogue: {fileID: 1653786564}
   cutsceneDialogue: {fileID: 176230992}
 --- !u!1 &1066420354
 GameObject:
@@ -2391,20 +2388,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1285950817}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67cecf8ccfc08814bbd5e906b87880a0, type: 3}
+  m_Script: {fileID: 11500000, guid: 5eb73f6a11bbf4a4c8aa0ee5101b7328, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueUIManager
+  m_EditorClassIdentifier: Assembly-CSharp::BgDialogueUIManager
   dialogueType: 0
   dialogueTxt: {fileID: 1066420356}
   dialogueBg: {fileID: 1952132457}
   choicesTransform: {fileID: 773952198}
   choiceBtnPrefab: {fileID: 7238211213707358742, guid: ed364be10554c374e9f494294dc05901, type: 3}
-  leftSprite: {fileID: 0}
-  rightSprite: {fileID: 0}
-  emoteIconLeft: {fileID: 0}
-  emoteIconRight: {fileID: 0}
   continueBtnIndication: {fileID: 497273602}
-  dialogueManager: {fileID: 951466769}
+  cutsceneContinueBtn: {fileID: 860966388}
 --- !u!1 &1376985706
 GameObject:
   m_ObjectHideFlags: 0
@@ -2807,7 +2800,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1653786563}
-  - component: {fileID: 1653786562}
+  - component: {fileID: 1653786564}
   m_Layer: 5
   m_Name: MainDialogue
   m_TagString: Untagged
@@ -2815,29 +2808,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!114 &1653786562
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1653786561}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67cecf8ccfc08814bbd5e906b87880a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueUIManager
-  dialogueType: 1
-  dialogueTxt: {fileID: 1623892924}
-  dialogueBg: {fileID: 184782577}
-  choicesTransform: {fileID: 810530563}
-  choiceBtnPrefab: {fileID: 7238211213707358742, guid: ed364be10554c374e9f494294dc05901, type: 3}
-  leftSprite: {fileID: 0}
-  rightSprite: {fileID: 0}
-  emoteIconLeft: {fileID: 0}
-  emoteIconRight: {fileID: 0}
-  continueBtnIndication: {fileID: 0}
-  dialogueManager: {fileID: 0}
 --- !u!224 &1653786563
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2859,6 +2829,23 @@ RectTransform:
   m_AnchoredPosition: {x: 383.10962, y: 0.0020141602}
   m_SizeDelta: {x: 330.8596, y: 719.82}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1653786564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1653786561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f02abeae9620c4948b068f4ced42c946, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainDialogueUIManager
+  dialogueType: 1
+  dialogueTxt: {fileID: 1623892924}
+  dialogueBg: {fileID: 184782577}
+  choicesTransform: {fileID: 810530563}
+  choiceBtnPrefab: {fileID: 7238211213707358742, guid: ed364be10554c374e9f494294dc05901, type: 3}
 --- !u!1 &1788606451
 GameObject:
   m_ObjectHideFlags: 0
