@@ -59,7 +59,6 @@ public class UIManager : MonoBehaviour
             ActivateBackgroundDialogue(false);
             ActivateCutsceneDialogue(false);
             ActivateMainDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
-
         }
     }
 

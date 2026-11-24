@@ -12,3 +12,9 @@ public enum DialogueLabel
     Speaker,
     Responder
 }
+
+public enum TagType
+{
+    SCENE,
+    UI
+}

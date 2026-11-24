@@ -1,6 +1,6 @@
 using UnityEngine;
 using Ink.Runtime;
-using UnityEngine.SceneManagement;
+
 
 public class DialogueManager : MonoBehaviour
 {
@@ -118,29 +118,15 @@ public class DialogueManager : MonoBehaviour
     {
         Debug.Log("TAG: " + tag + ", total tags: " + story.currentTags.Count);
         string[] code = tag.Split(": ");
-        if (code[0] == "SCENE")
+        if (code[0] == TagType.SCENE.ToString())
         {
-            if (code[1] == "LOAD")
-            {
-                SceneManager.sceneLoaded += OnSceneLoaded;
-                SceneManager.LoadScene(code[2]);
-            }
-            else if (code[1] == "UNLOAD")
-            {
-
-            }
+            SceneTag sceneTag = new SceneTag(code[1], code[2]);
+            sceneTag.TakeAction();
         }
-        else if (code[0] == "UI")
+        else if (code[0] == TagType.UI.ToString())
         {
             // inform UI: update UI or if not already active, activate it
             GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder);
         }
-    }
-
-
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-        ContinueOrExitStory();
     }
 }
