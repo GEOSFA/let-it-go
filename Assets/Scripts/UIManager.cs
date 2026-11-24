@@ -7,6 +7,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private DialogueUIManager backgroundDialogue;
     [SerializeField] private DialogueUIManager mainDialogue;
     [SerializeField] private DialogueUIManager cutsceneDialogue;
+    [SerializeField] private WheelOfLifeUI wheelOfLifeUI;
 
     private InputAction continueAction;
 
@@ -49,10 +50,16 @@ public class UIManager : MonoBehaviour
             backgroundDialogue.transform.Find("Continue").gameObject.SetActive(false);
             ActivateCutsceneDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
         }
-        else if (knotName == "disclaimer" || knotName == "introSelf")
+        else if (knotName == "disclaimer" || knotName == "introSelf" || knotName == "mainScene")
         {
             ActivateCutsceneDialogue(false);
             ActivateBackgroundDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
+        }
+        else if (knotName == "wheelOfLife")
+        {
+            ActivateBackgroundDialogue(false);
+            ActivateCutsceneDialogue(false);
+            wheelOfLifeUI.gameObject.SetActive(true);
         }
         else
         {

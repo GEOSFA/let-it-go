@@ -11,6 +11,7 @@ public class DialogueEvents
     public event Action<List<Choice>> onEnterChoiceSpace;
     public event Action<int> onChoiceSelected;
     public event Action onContinue;
+    public event Action<string> onWheelSpinned;
 
     public void EnterDialogue(string knotName)
     {
@@ -35,5 +36,10 @@ public class DialogueEvents
     public void ChoiceSelected(int choiceIndex)
     {
         onChoiceSelected?.Invoke(choiceIndex);
+    }
+
+    public void WheelSpinnedChoice(string wheelChoice)
+    {
+        onWheelSpinned?.Invoke(wheelChoice);
     }
 }

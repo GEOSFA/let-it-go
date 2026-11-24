@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public enum DialogueType
 {
     Background,
@@ -17,4 +15,13 @@ public enum TagType
 {
     SCENE,
     UI
+}
+
+public enum LifeFactor
+{
+    Family,
+    Career,
+    Education,
+    Love,
+    Friendship
 }

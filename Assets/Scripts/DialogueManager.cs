@@ -19,6 +19,7 @@ public class DialogueManager : MonoBehaviour
         GameManager.Instance.GetDialogueEvents().onEnterDialogue -= EnterDialogue;
         GameManager.Instance.GetDialogueEvents().onContinue -= ContinueOrExitStory;
         GameManager.Instance.GetDialogueEvents().onChoiceSelected -= ChoiceSelected;
+        GameManager.Instance.GetDialogueEvents().onWheelSpinned -= WheelChoice;
     }
 
     void Awake()
@@ -36,6 +37,7 @@ public class DialogueManager : MonoBehaviour
         GameManager.Instance.GetDialogueEvents().onEnterDialogue += EnterDialogue;
         GameManager.Instance.GetDialogueEvents().onContinue += ContinueOrExitStory;
         GameManager.Instance.GetDialogueEvents().onChoiceSelected += ChoiceSelected;
+        GameManager.Instance.GetDialogueEvents().onWheelSpinned += WheelChoice;
     }
 
     private void EnterDialogue(string knotName)
@@ -128,5 +130,13 @@ public class DialogueManager : MonoBehaviour
             // inform UI: update UI or if not already active, activate it
             GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder);
         }
+    }
+
+    private void WheelChoice(string choice)
+    {
+        // set ink variable with ink choice
+
+        // Continue
+        ContinueOrExitStory();
     }
 }
