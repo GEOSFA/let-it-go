@@ -12,7 +12,7 @@ public class SceneTag : Tag
         if (base.action == "LOAD")
         {
             SceneManager.sceneLoaded += OnSceneLoaded;
-            SceneManager.LoadScene(base.where);
+            SceneManager.LoadSceneAsync(base.where);
         }
         else if (base.action == "UNLOAD")
         {

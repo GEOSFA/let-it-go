@@ -14,11 +14,23 @@ public enum DialogueLabel
 public enum TagType
 {
     SCENE,
-    UI
+    UI,
+    CAMERA
 }
 
 public enum LifeFactor
 {
+    Family,
+    Career,
+    Education,
+    Love,
+    Friendship
+}
+
+public enum CameraPointType
+{
+    Player,
+    Cutscene,
     Family,
     Career,
     Education,

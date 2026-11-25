@@ -130,6 +130,11 @@ public class DialogueManager : MonoBehaviour
             // inform UI: update UI or if not already active, activate it
             GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder);
         }
+        else if (code[0] == TagType.CAMERA.ToString())
+        {
+            CameraTag cameraTag = new CameraTag(code[1], code[2]);
+            cameraTag.TakeAction();
+        }
     }
 
     private void WheelChoice(string choice)
