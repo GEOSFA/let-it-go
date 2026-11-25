@@ -16,6 +16,12 @@ public class WheelOfLifeUI : MonoBehaviour
     private float currentSpeed = 0f;
     private bool isSpinning = false;
 
+    public void SetWheelChoice(string choice)
+    {
+        wheelChoice = choice;
+        factorTxt.text = wheelChoice;
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -30,7 +36,7 @@ public class WheelOfLifeUI : MonoBehaviour
             {
                 isSpinning = false;
                 currentSpeed = 0f;
-                Debug.Log("Stopped spining !");
+                Debug.Log("Stopped spining !Choice: " + wheelChoice);
             }
         }
     }

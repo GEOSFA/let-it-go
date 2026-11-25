@@ -12,12 +12,6 @@ public class GameManager : MonoBehaviour
         return dialogueEvents;
     }
 
-    public void SetIntroDialogueKnotName(string knotName)
-    {
-        introDialogueKnotName = knotName;
-    }
-
-
     void Awake()
     {
         // Make sure there is only one instance of GameManager
