@@ -23,6 +23,5 @@ public class SceneTag : Tag
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
-        GameManager.Instance.GetDialogueEvents().Continue();
     }
 }

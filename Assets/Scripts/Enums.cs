@@ -15,7 +15,8 @@ public enum TagType
 {
     SCENE,
     UI,
-    CAMERA
+    CAMERA,
+    STATE
 }
 
 public enum LifeFactor

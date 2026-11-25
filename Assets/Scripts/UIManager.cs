@@ -8,6 +8,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private DialogueUIManager mainDialogue;
     [SerializeField] private DialogueUIManager cutsceneDialogue;
     [SerializeField] private WheelOfLifeUI wheelOfLifeUI;
+    private Transform continueBtnIndicationBg;
+    private Transform continueBtnIndicationCut;
 
     private InputAction continueAction;
 
@@ -23,19 +25,21 @@ public class UIManager : MonoBehaviour
         GameManager.Instance.GetDialogueEvents().onDialogueText += ActivateDialogue;
         continueAction = InputSystem.actions.FindAction("UI/Continue");
         continueAction.Enable();
+        continueBtnIndicationBg = backgroundDialogue.transform.Find("Continue");
+        continueBtnIndicationCut = cutsceneDialogue.transform.Find("Continue");
     }
 
 
     void Update()
     {
-        Transform continueBtnIndication = backgroundDialogue.transform.Find("Continue");
+
         if (continueAction.WasPressedThisFrame())
         {
-            if (continueBtnIndication != null && continueBtnIndication.gameObject.activeSelf)
+            if (continueBtnIndicationBg != null && continueBtnIndicationBg.gameObject.activeInHierarchy)
             {
                 GameManager.Instance.GetDialogueEvents().Continue();
             }
-            else if (cutsceneDialogue.transform.Find("Continue") != null && cutsceneDialogue.transform.Find("Continue").gameObject.activeSelf)
+            else if (continueBtnIndicationCut != null && continueBtnIndicationCut.gameObject.activeInHierarchy)
             {
                 GameManager.Instance.GetDialogueEvents().Continue();
             }
@@ -65,6 +69,7 @@ public class UIManager : MonoBehaviour
         {
             ActivateBackgroundDialogue(false);
             ActivateCutsceneDialogue(false);
+            wheelOfLifeUI.gameObject.SetActive(false);
             ActivateMainDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
         }
     }

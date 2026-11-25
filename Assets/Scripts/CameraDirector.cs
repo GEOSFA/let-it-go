@@ -44,7 +44,6 @@ public class CameraDirector : MonoBehaviour
             {
                 transform.position = currentTarget.position;
                 moving = false;
-                OnCameraInPlace();
             }
         }
     }
@@ -53,10 +52,5 @@ public class CameraDirector : MonoBehaviour
     {
         currentTarget = cameraTarget;
         moving = true;
-    }
-
-    private void OnCameraInPlace()
-    {
-        GameManager.Instance.GetDialogueEvents().Continue();
     }
 }

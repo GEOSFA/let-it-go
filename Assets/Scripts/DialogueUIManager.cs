@@ -18,12 +18,14 @@ public abstract class DialogueUIManager : MonoBehaviour
 
     public void BuildOrUpdate(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder)
     {
-        if (transform.gameObject.activeSelf) // if active on scene
+        if (transform.gameObject.activeInHierarchy) // if active on scene
         {
+            Debug.Log("-------------- UI WAS UPDATED");
             UpdateDialogueUI(knotName, text, dialogueLabel, speaker, responder);
         }
         else
         {
+            Debug.Log("-------------- UI WAS BUILT");
             BuildDialogueUI(knotName, text, dialogueLabel, speaker, responder);
         }
     }

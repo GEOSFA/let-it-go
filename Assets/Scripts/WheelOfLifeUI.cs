@@ -37,6 +37,7 @@ public class WheelOfLifeUI : MonoBehaviour
                 isSpinning = false;
                 currentSpeed = 0f;
                 Debug.Log("Stopped spining !Choice: " + wheelChoice);
+                GameManager.Instance.GetDialogueEvents().WheelSpinnedChoice(wheelChoice);
             }
         }
     }

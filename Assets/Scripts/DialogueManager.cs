@@ -1,5 +1,8 @@
 using UnityEngine;
 using Ink.Runtime;
+using System;
+using System.Linq;
+using System.Collections.Generic;
 
 
 public class DialogueManager : MonoBehaviour
@@ -13,7 +16,10 @@ public class DialogueManager : MonoBehaviour
     private DialogueLabel dialogueLabel;
     private string speaker;
     private string responder;
-
+    private bool wheelValReady = false;
+    private string wheelChoice = "";
+    private string stateTag = "";
+    private bool firstBuiltUI = true;
     void OnDisable()
     {
         GameManager.Instance.GetDialogueEvents().onEnterDialogue -= EnterDialogue;
@@ -74,8 +80,17 @@ public class DialogueManager : MonoBehaviour
             // check for tags: they might trigger other events accordingly
             // story.currentTags: holds the tags for the single most recent line
             // do the stuff the tags say
+            List<string> tagsToRemove = new List<string>();
             foreach (string tag in story.currentTags)
             {
+                // State tag requires for the wheel to first has been spinned, but tags are handled
+                // linear
+                if (tag.Contains(TagType.STATE.ToString()) && !wheelValReady)
+                {
+                    Debug.Log("Value not ready yet...");
+                    stateTag = tag;
+                    return;
+                }
                 HandleTag(tag, dialogueLine, dialogueLabel, speaker, responder);
             }
             // lines that only contain tags / guides for Unity: return empty of whitespace string "" or \n
@@ -84,6 +99,7 @@ public class DialogueManager : MonoBehaviour
             {
                 // update text on UI
                 GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder);
+                firstBuiltUI = false;
             }
             Debug.Log(dialogueLine);
             // continue the story
@@ -128,19 +144,33 @@ public class DialogueManager : MonoBehaviour
         else if (code[0] == TagType.UI.ToString())
         {
             // inform UI: update UI or if not already active, activate it
-            GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder);
+            if (!firstBuiltUI)
+            {
+                GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder);
+                firstBuiltUI = true;
+            }
         }
         else if (code[0] == TagType.CAMERA.ToString())
         {
             CameraTag cameraTag = new CameraTag(code[1], code[2]);
             cameraTag.TakeAction();
         }
+        else if (code[0] == TagType.STATE.ToString())
+        {
+            Debug.Log("STATE TAG: " + stateTag + " code[2]: " + code[2]);
+            story.variablesState[code[2]] = (string)wheelChoice;
+            Debug.Log((string)story.variablesState[code[2]]);
+            wheelValReady = false;
+        }
     }
 
     private void WheelChoice(string choice)
     {
-        // set ink variable with ink choice
-
+        // inform that value is ready
+        wheelValReady = true;
+        wheelChoice = choice;
+        Debug.Log("Choice passed to Dialogue manager: " + wheelChoice + " value ready: " + wheelValReady);
+        HandleTag(stateTag, dialogueLine, dialogueLabel, speaker, responder);
         // Continue
         ContinueOrExitStory();
     }
