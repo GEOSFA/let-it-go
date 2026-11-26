@@ -21,6 +21,7 @@ public abstract class ChoiceDialogueUIManager : DialogueUIManager
 
     protected virtual void BuildChoices(List<Choice> choices)
     {
+        HideChoices();
         if (choicesTransform != null)
         {
             choicesTransform.gameObject.SetActive(true);

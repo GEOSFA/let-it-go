@@ -196,7 +196,7 @@ public class DialogueManager : MonoBehaviour
         wheelChoice = choice;
         Debug.Log("Choice passed to Dialogue manager: " + wheelChoice + " value ready: " + wheelValReady);
         HandleTag(stateTag, dialogueLine, dialogueLabel, speaker, responder);
-        story.ChoosePathString("wheelOfLife.wheelResolve");
+        story.ChoosePathString("wheelOfLife.wheel_resolve");
         // Continue
         ContinueOrExitStory();
     }

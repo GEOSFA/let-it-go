@@ -17,7 +17,7 @@ What was I thinking before I close my eyes ?
 // change variable value, according to spin the wheel UI
 #STATE: WHEEL: lifeFactor
 ->DONE
-= wheelResolve
+= wheel_resolve
 // responder changes after a couple rounds
 ~ responder = "{Unknown Voice|Familiar Voice|Familiar Voice|Inner Voice}"
 ~ familiarTxt = "{ |Can you recognize my voice now ? It's ok if you don't, there is still time. | What is so familiar about my tone ? I'll wait don't worry. |}"
