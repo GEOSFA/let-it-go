@@ -1,10 +1,5 @@
-using Ink.Runtime;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
-using System.Collections;
-using System.Collections.Generic;
-
 public abstract class DialogueUIManager : MonoBehaviour
 {
     [SerializeField] protected DialogueType dialogueType = DialogueType.Background;

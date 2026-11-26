@@ -38,7 +38,7 @@ public class WheelFactor : MonoBehaviour
         switch (lifeFactor)
         {
             case LifeFactor.Family:
-                color = new Color32(168, 70, 52, 255);
+                color = new Color32(210, 188, 80, 255);
                 break;
             case LifeFactor.Career:
                 color = new Color32(207, 138, 63, 255);
@@ -50,11 +50,11 @@ public class WheelFactor : MonoBehaviour
                 color = new Color32(214, 155, 174, 255);
                 break;
             case LifeFactor.Friendship:
-                color = new Color32(99, 146, 200, 255);
+                color = new Color32(139, 177, 221, 255);
                 break;
         }
         image.color = color;
-        onHoverColor = new Color(22, 22, 22, 255);
+        onHoverColor = new Color32(226, 226, 226, 255);
         RectTransform rect = GetComponent<RectTransform>();
         GetComponent<BoxCollider2D>().size = rect.rect.size;
     }

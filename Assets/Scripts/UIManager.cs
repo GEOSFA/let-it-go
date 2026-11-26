@@ -8,6 +8,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private DialogueUIManager mainDialogue;
     [SerializeField] private DialogueUIManager cutsceneDialogue;
     [SerializeField] private WheelOfLifeUI wheelOfLifeUI;
+    [SerializeField] private Transform timeline;
     private Transform continueBtnIndicationBg;
     private Transform continueBtnIndicationCut;
 
@@ -64,6 +65,7 @@ public class UIManager : MonoBehaviour
             ActivateBackgroundDialogue(false);
             ActivateCutsceneDialogue(false);
             ActivateMainDialogue(false);
+            timeline.gameObject.SetActive(true);
             ActivateWheelOfLife(true);
         }
         else
