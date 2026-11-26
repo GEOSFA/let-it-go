@@ -51,7 +51,7 @@ public class UIManager : MonoBehaviour
     {
         if (knotName == "introUnknownVoice")
         {
-            backgroundDialogue.transform.Find("Continue").gameObject.SetActive(false);
+            continueBtnIndicationBg.gameObject.SetActive(false);
             ActivateCutsceneDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
         }
         else if (knotName == "disclaimer" || knotName == "introSelf" || knotName == "mainScene")
@@ -63,13 +63,14 @@ public class UIManager : MonoBehaviour
         {
             ActivateBackgroundDialogue(false);
             ActivateCutsceneDialogue(false);
-            wheelOfLifeUI.gameObject.SetActive(true);
+            ActivateMainDialogue(false);
+            ActivateWheelOfLife(true);
         }
         else
         {
             ActivateBackgroundDialogue(false);
             ActivateCutsceneDialogue(false);
-            wheelOfLifeUI.gameObject.SetActive(false);
+            ActivateWheelOfLife(false);
             ActivateMainDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
         }
     }
@@ -90,5 +91,11 @@ public class UIManager : MonoBehaviour
     {
         if (activate) cutsceneDialogue.BuildOrUpdate(knotName, dialogueLine, dialogueLabel, speaker, responder);
         cutsceneDialogue.gameObject.SetActive(activate);
+    }
+
+    public void ActivateWheelOfLife(bool activate)
+    {
+        if (activate) wheelOfLifeUI.BuildUI();
+        wheelOfLifeUI.gameObject.SetActive(activate);
     }
 }

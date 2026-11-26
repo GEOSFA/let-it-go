@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -5,11 +6,21 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance; // singleton design pattern: one instance + global access point to it
     [SerializeField] private string introDialogueKnotName; // init knot name in ink story, where the story starts
     private DialogueEvents dialogueEvents = new DialogueEvents(); // handles any events regarding the dialogues
-
+    private Dictionary<LifeFactor, bool> factorsActive = new Dictionary<LifeFactor, bool>();
     //------------------------------ GETTERS / SETTERS ------------------------------
     public DialogueEvents GetDialogueEvents()
     {
         return dialogueEvents;
+    }
+
+    public Dictionary<LifeFactor, bool> GetFactorsActive()
+    {
+        return factorsActive;
+    }
+
+    public int GetCountFactorsActive()
+    {
+        return factorsActive.Count;
     }
 
     void Awake()

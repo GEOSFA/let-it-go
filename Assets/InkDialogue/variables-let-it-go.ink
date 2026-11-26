@@ -7,6 +7,7 @@ VAR careerActive = true
 VAR friendshipActive = true
 VAR speaker = "Self"
 VAR responder = "Unknown Voice"
+VAR familiarTxt = ""
 VAR dialogueLabel = ""
 VAR currentTimelinePoint = 0
 VAR minNegativeValue = -4

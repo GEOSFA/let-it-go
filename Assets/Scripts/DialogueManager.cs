@@ -71,16 +71,16 @@ public class DialogueManager : MonoBehaviour
         {
             // Read next line
             dialogueLine = story.Continue();
+            Debug.Log("in Knot: " + currentknotName);
+            Debug.Log("NEW LINE: ........" + dialogueLine);
             // read the following variables from ink: dialogueLabel, speaker, responder
             dialogueLabel = (string)story.variablesState["dialogueLabel"] == "speaker" ? DialogueLabel.Speaker : DialogueLabel.Responder;
             speaker = (string)story.variablesState["speaker"];
             responder = (string)story.variablesState["responder"];
             currentknotName = (string)story.variablesState["currentKnot"];
-            Debug.Log("in Knot: " + currentknotName);
             // check for tags: they might trigger other events accordingly
             // story.currentTags: holds the tags for the single most recent line
             // do the stuff the tags say
-            List<string> tagsToRemove = new List<string>();
             foreach (string tag in story.currentTags)
             {
                 // State tag requires for the wheel to first has been spinned, but tags are handled
@@ -145,7 +145,31 @@ public class DialogueManager : MonoBehaviour
         {
             // inform UI: update UI or if not already active, activate it
             if (!firstBuiltUI)
-            {
+            { // clean up state
+                GameManager.Instance.GetFactorsActive().Clear();
+                // check factors status from ink: if deactivated we don't have to add them
+                if ((bool)story.variablesState["loveActive"])
+                {
+                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Love, true);
+                }
+                if ((bool)story.variablesState["familyActive"])
+                {
+                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Family, true);
+                }
+                if ((bool)story.variablesState["educationActive"])
+                {
+                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Education, true);
+                }
+                if ((bool)story.variablesState["careerActive"])
+                {
+                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Career, true);
+                }
+                if ((bool)story.variablesState["friendshipActive"])
+                {
+                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Friendship, true);
+                }
+                Debug.Log("ACTIVE FACTORS+++++++++++++++: " + GameManager.Instance.GetCountFactorsActive());
+
                 GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder);
                 firstBuiltUI = true;
             }
@@ -158,9 +182,10 @@ public class DialogueManager : MonoBehaviour
         else if (code[0] == TagType.STATE.ToString())
         {
             Debug.Log("STATE TAG: " + stateTag + " code[2]: " + code[2]);
-            story.variablesState[code[2]] = (string)wheelChoice;
+            story.variablesState[code[2]] = wheelChoice;
             Debug.Log((string)story.variablesState[code[2]]);
             wheelValReady = false;
+            wheelChoice = "";
         }
     }
 
@@ -171,6 +196,7 @@ public class DialogueManager : MonoBehaviour
         wheelChoice = choice;
         Debug.Log("Choice passed to Dialogue manager: " + wheelChoice + " value ready: " + wheelValReady);
         HandleTag(stateTag, dialogueLine, dialogueLabel, speaker, responder);
+        story.ChoosePathString("wheelOfLife.wheelResolve");
         // Continue
         ContinueOrExitStory();
     }

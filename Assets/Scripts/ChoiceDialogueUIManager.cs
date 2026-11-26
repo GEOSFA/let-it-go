@@ -9,9 +9,14 @@ public abstract class ChoiceDialogueUIManager : DialogueUIManager
     [SerializeField] protected Transform choicesTransform;
     [SerializeField] protected GameObject choiceBtnPrefab;
 
-    void Start()
+    void OnEnable()
     {
         GameManager.Instance.GetDialogueEvents().onEnterChoiceSpace += BuildChoices;
+    }
+
+    void OnDisable()
+    {
+        GameManager.Instance.GetDialogueEvents().onEnterChoiceSpace -= BuildChoices;
     }
 
     protected virtual void BuildChoices(List<Choice> choices)
@@ -31,6 +36,7 @@ public abstract class ChoiceDialogueUIManager : DialogueUIManager
                 btn.onClick.AddListener(() => OnChoiceSelected(choice.index, choice.text));
             }
         }
+        Debug.Log("CHOICES CREATED");
         // Cuscene Type doesn't have choices
     }
 
