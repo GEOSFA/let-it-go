@@ -20,12 +20,25 @@ public class DialogueManager : MonoBehaviour
     private string wheelChoice = "";
     private string stateTag = "";
     private bool firstBuiltUI = true;
+    private bool gameReset = false;
     void OnDisable()
     {
         GameManager.Instance.GetDialogueEvents().onEnterDialogue -= EnterDialogue;
         GameManager.Instance.GetDialogueEvents().onContinue -= ContinueOrExitStory;
         GameManager.Instance.GetDialogueEvents().onChoiceSelected -= ChoiceSelected;
         GameManager.Instance.GetDialogueEvents().onWheelSpinned -= WheelChoice;
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+            GameManager.Instance.GetDialogueEvents().onEnterDialogue -= EnterDialogue;
+            GameManager.Instance.GetDialogueEvents().onContinue -= ContinueOrExitStory;
+            GameManager.Instance.GetDialogueEvents().onChoiceSelected -= ChoiceSelected;
+            GameManager.Instance.GetDialogueEvents().onWheelSpinned -= WheelChoice;
+        }
     }
 
     void Awake()
@@ -121,7 +134,17 @@ public class DialogueManager : MonoBehaviour
         {
             // exit 
             Debug.Log("Exiting Line Dialogue");
-            // inform GameManager to inform UI: disable dialogue UI
+            if (gameReset)
+            {
+                story.ResetState();
+                GameReset.Instance.RestartGame();
+            }
+
+            if (currentknotName == "gameStagnant")
+            {
+                gameReset = true;
+                return;
+            }
         }
     }
 

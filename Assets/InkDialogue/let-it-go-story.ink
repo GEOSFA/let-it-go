@@ -1,6 +1,8 @@
 INCLUDE variables-let-it-go.ink
 INCLUDE intro-let-it-go.ink
-
+INCLUDE life-sectors-let-it-go.ink
+INCLUDE career-let-it-go.ink
+INCLUDE cutscenes-let-it-go.ink
 
 === mainScene ===
 #UI: ACTIVE: BackgroundDialogue
@@ -30,50 +32,9 @@ What was I thinking before I close my eyes ?
 
 === gameStagnant ===
 ~ currentKnot = "gameStagnant"
-This is the Game Stagnant node
-->wheelOfLife
-
-=== family ===
-#UI: ACTIVE: MainDialogue
-~ currentKnot = "family"
-~ dialogueLabel = "responder"
-{responder == "Familiar Voice":{familiarTxt}<>}This is the family node
-~ familyActive = false
-+ [BACK TO WHEEL]
-->wheelOfLife
-
-=== love ===
-#UI: ACTIVE: MainDialogue
-~ currentKnot = "love"
-~ dialogueLabel = "responder"
-{responder == "Familiar Voice":{familiarTxt}<>}This is the love node
-~ loveActive = false
-+ [BACK TO WHEEL]
-->wheelOfLife
-
-=== education ===
-#UI: ACTIVE: MainDialogue
-~ currentKnot = "education"
-~ dialogueLabel = "responder"
-{responder == "Familiar Voice":{familiarTxt}<>}This is the education node
-~ educationActive = false
-+ [BACK TO WHEEL]
-->wheelOfLife
-
-=== career ===
-#UI: ACTIVE: MainDialogue
-~ currentKnot = "career"
-~ dialogueLabel = "responder"
-{responder == "Familiar Voice":{familiarTxt}<>}This is the career node
-~ careerActive = false
-+ [BACK TO WHEEL]
-->wheelOfLife
-
-=== friendship ===
-#UI: ACTIVE: MainDialogue
-~ currentKnot = "friendship"
-~ dialogueLabel = "responder"
-{responder == "Familiar Voice":{familiarTxt}<>}This is the friendship node
-~ friendshipActive = false
-+ [BACK TO WHEEL]
-->wheelOfLife
+~ dialogueLabel = "speaker"
+~ speaker = "Self"
+#UI: ACTIVE: BackgroundDialogue
+{not familyActive && not loveActive && not educationActive && not careerActive && not friendshipActive: Stuck in a limbo.<>}
+Seems like I need a reset, let's try one more time from the top.
+-> DONE

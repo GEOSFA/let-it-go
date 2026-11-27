@@ -14,6 +14,20 @@ public class UIManager : MonoBehaviour
 
     private InputAction continueAction;
 
+    void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+            GameManager.Instance.GetDialogueEvents().onDialogueText -= ActivateDialogue;
+        }
+    }
+
+    void OnDisable()
+    {
+        GameManager.Instance.GetDialogueEvents().onDialogueText -= ActivateDialogue;
+    }
+
     void Awake()
     {
         // Make sure there is only one instance of GameManager
@@ -67,6 +81,14 @@ public class UIManager : MonoBehaviour
             ActivateMainDialogue(false);
             timeline.gameObject.SetActive(true);
             ActivateWheelOfLife(true);
+        }
+        else if (knotName == "gameStagnant")
+        {
+            ActivateCutsceneDialogue(false);
+            ActivateMainDialogue(false);
+            timeline.gameObject.SetActive(false);
+            ActivateWheelOfLife(false);
+            ActivateBackgroundDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
         }
         else
         {
