@@ -7,21 +7,21 @@ public abstract class DialogueUIManager : MonoBehaviour
     [SerializeField] protected Transform dialogueBg;
 
 
-    protected abstract void BuildDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder);
-    protected abstract void UpdateDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder);
+    protected abstract void BuildDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder, string cutResponder, string cutSpeaker);
+    protected abstract void UpdateDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder, string cutResponder, string cutSpeaker);
     protected abstract void ClearDialogue();
 
-    public void BuildOrUpdate(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder)
+    public void BuildOrUpdate(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder, string cutResponder, string cutSpeaker)
     {
         if (transform.gameObject.activeInHierarchy) // if active on scene
         {
             Debug.Log("-------------- UI WAS UPDATED");
-            UpdateDialogueUI(knotName, text, dialogueLabel, speaker, responder);
+            UpdateDialogueUI(knotName, text, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
         }
         else
         {
             Debug.Log("-------------- UI WAS BUILT");
-            BuildDialogueUI(knotName, text, dialogueLabel, speaker, responder);
+            BuildDialogueUI(knotName, text, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
         }
     }
 

@@ -6,7 +6,7 @@ public class CameraTag : Tag
     {
         base.action = action;
         base.where = where;
-        cameraDirector = Camera.main.gameObject.GetComponent<CameraDirector>();
+        cameraDirector = CameraDirector.Instance;
     }
 
     public override void TakeAction()

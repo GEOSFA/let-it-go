@@ -8,7 +8,9 @@ public enum DialogueType
 public enum DialogueLabel
 {
     Speaker,
-    Responder
+    Responder,
+    CutSpeaker,
+    CutResponder
 }
 
 public enum TagType

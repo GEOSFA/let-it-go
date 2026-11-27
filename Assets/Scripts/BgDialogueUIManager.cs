@@ -7,7 +7,7 @@ public class BgDialogueUIManager : ChoiceDialogueUIManager
     [SerializeField] private Transform continueBtnIndication;
     [SerializeField] private Transform cutsceneContinueBtn;
 
-    protected override void BuildDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder)
+    protected override void BuildDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder, string cutResponder = "", string cutSpeaker = "")
     {
         dialogueBg.gameObject.SetActive(true);
         dialogueTxt.gameObject.SetActive(true);
@@ -25,7 +25,7 @@ public class BgDialogueUIManager : ChoiceDialogueUIManager
         if (choicesTransform != null) choicesTransform.gameObject.SetActive(true);
     }
 
-    protected override void UpdateDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder)
+    protected override void UpdateDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder, string cutResponder = "", string cutSpeaker = "")
     {
         if (continueBtnIndication != null)
         { continueBtnIndication.gameObject.SetActive(true); }

@@ -7,7 +7,7 @@ using Ink.Runtime;
 public class DialogueEvents
 {
     public event Action<string> onEnterDialogue;
-    public event Action<string, string, DialogueLabel, string, string> onDialogueText;
+    public event Action<string, string, DialogueLabel, string, string, string, string> onDialogueText;
     public event Action<List<Choice>> onEnterChoiceSpace;
     public event Action<int> onChoiceSelected;
     public event Action onContinue;
@@ -23,9 +23,9 @@ public class DialogueEvents
         onEnterChoiceSpace?.Invoke(currentChoices);
     }
 
-    public void DialogueTxt(string knotName, string dialogueLine, DialogueLabel dialogueLabel, string speaker, string responder)
+    public void DialogueTxt(string knotName, string dialogueLine, DialogueLabel dialogueLabel, string speaker, string responder, string cutResponder = "", string cutSpeaker = "")
     {
-        onDialogueText?.Invoke(knotName, dialogueLine, dialogueLabel, speaker, responder);
+        onDialogueText?.Invoke(knotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
     }
 
     public void Continue()

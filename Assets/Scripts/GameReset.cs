@@ -19,6 +19,7 @@ public class GameReset : MonoBehaviour
         // destroy singleton classes
         if (DialogueManager.Instance != null) Destroy(DialogueManager.Instance.gameObject);
         if (UIManager.Instance != null) Destroy(UIManager.Instance.gameObject);
+        if (CameraDirector.Instance != null) Destroy(CameraDirector.Instance.gameObject);
         if (GameManager.Instance != null) Destroy(GameManager.Instance.gameObject);
 
         SceneManager.LoadScene(0);

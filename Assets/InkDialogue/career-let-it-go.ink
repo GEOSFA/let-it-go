@@ -1,6 +1,7 @@
 === careerDetachTry1 ===
 = 3_years_wishes
 ~ currentKnot = "career"
+~ dialogueLabel = "responder"
 3 years is a long time, what was my wish to be before all that ?
     * [I wished for a different life]
     ->careerDetachTry1.do_you_still_wish
@@ -11,6 +12,7 @@
     
 = do_you_still_wish
 ~ currentKnot = "career"
+~ dialogueLabel = "responder"
 Do you still wish for this ?
     * [Yes]
     ->careerDetachTry1.do_you_let_this_job_go
@@ -25,6 +27,7 @@ Do you still wish for this ?
     
 = break_all_chains_vs_attached
 ~ currentKnot = "career"
+~ dialogueLabel = "responder"
 What do you wish to do ?
     * [It's time to let this job go]
     ~ stagGrowthVal = 0.5
@@ -40,6 +43,7 @@ What do you wish to do ?
     
 = do_you_let_this_job_go
 ~ currentKnot = "career"
+~ dialogueLabel = "responder"
 Do you think it's time to let this job go ?
     * [Yes]
     ~ stagGrowthVal = 0.5
@@ -55,6 +59,7 @@ Do you think it's time to let this job go ?
     
 = what_do_you_wish_for
 ~ currentKnot = "career"
+~ dialogueLabel = "responder"
     * [This job]
     ->careerDetachTry1.stability_or_stagnation
     * [Something else]
@@ -66,6 +71,7 @@ Do you think it's time to let this job go ?
     
 = stability_or_stagnation
 ~ currentKnot = "career"
+~ dialogueLabel = "responder"
 It looks like stability, could it be stagnation ?
     * [Yes]
     ~ stagGrowthVal = 0.5

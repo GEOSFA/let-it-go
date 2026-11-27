@@ -62,7 +62,7 @@ public class UIManager : MonoBehaviour
     }
 
 
-    private void ActivateDialogue(string knotName, string dialogueLine, DialogueLabel dialogueLabel, string speaker, string responder)
+    private void ActivateDialogue(string knotName, string dialogueLine, DialogueLabel dialogueLabel, string speaker, string responder, string cutResponder = "", string cutSpeaker = "")
     {
         if (knotName == "introUnknownVoice")
         {
@@ -96,7 +96,7 @@ public class UIManager : MonoBehaviour
             ActivateMainDialogue(false);
             timeline.gameObject.SetActive(false);
             ActivateWheelOfLife(false);
-            ActivateCutsceneDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
+            ActivateCutsceneDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
         }
         else
         {
@@ -109,19 +109,19 @@ public class UIManager : MonoBehaviour
 
     public void ActivateBackgroundDialogue(bool activate, string knotName = "", string dialogueLine = "", DialogueLabel dialogueLabel = DialogueLabel.Speaker, string speaker = "", string responder = "")
     {
-        if (activate) backgroundDialogue.BuildOrUpdate(knotName, dialogueLine, dialogueLabel, speaker, responder);
+        if (activate) backgroundDialogue.BuildOrUpdate(knotName, dialogueLine, dialogueLabel, speaker, responder, "", "");
         backgroundDialogue.gameObject.SetActive(activate);
     }
 
     public void ActivateMainDialogue(bool activate, string knotName = "", string dialogueLine = "", DialogueLabel dialogueLabel = DialogueLabel.Speaker, string speaker = "", string responder = "")
     {
-        if (activate) mainDialogue.BuildOrUpdate(knotName, dialogueLine, dialogueLabel, speaker, responder);
+        if (activate) mainDialogue.BuildOrUpdate(knotName, dialogueLine, dialogueLabel, speaker, responder, "", "");
         mainDialogue.gameObject.SetActive(activate);
     }
 
-    public void ActivateCutsceneDialogue(bool activate, string knotName = "", string dialogueLine = "", DialogueLabel dialogueLabel = DialogueLabel.Speaker, string speaker = "", string responder = "")
+    public void ActivateCutsceneDialogue(bool activate, string knotName = "", string dialogueLine = "", DialogueLabel dialogueLabel = DialogueLabel.Speaker, string speaker = "", string responder = "", string cutResponder = "", string cutSpeaker = "")
     {
-        if (activate) cutsceneDialogue.BuildOrUpdate(knotName, dialogueLine, dialogueLabel, speaker, responder);
+        if (activate) cutsceneDialogue.BuildOrUpdate(knotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
         cutsceneDialogue.gameObject.SetActive(activate);
     }
 

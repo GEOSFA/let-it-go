@@ -16,6 +16,8 @@ public class DialogueManager : MonoBehaviour
     private DialogueLabel dialogueLabel;
     private string speaker;
     private string responder;
+    private string cutSpeaker;
+    private string cutResponder;
     private bool wheelValReady = false;
     private string wheelChoice = "";
     private string stateTag = "";
@@ -87,9 +89,13 @@ public class DialogueManager : MonoBehaviour
             Debug.Log("in Knot: " + currentknotName);
             Debug.Log("NEW LINE: ........" + dialogueLine);
             // read the following variables from ink: dialogueLabel, speaker, responder
-            dialogueLabel = (string)story.variablesState["dialogueLabel"] == "speaker" ? DialogueLabel.Speaker : DialogueLabel.Responder;
+            dialogueLabel = (string)story.variablesState["dialogueLabel"] == "speaker" ? DialogueLabel.Speaker :
+            (string)story.variablesState["dialogueLabel"] == "responder" ? DialogueLabel.Responder :
+            (string)story.variablesState["dialogueLabel"] == "cutscene_responder" ? DialogueLabel.CutResponder : DialogueLabel.CutSpeaker;
             speaker = (string)story.variablesState["speaker"];
             responder = (string)story.variablesState["responder"];
+            cutSpeaker = (string)story.variablesState["cutscene_speaker"];
+            cutResponder = (string)story.variablesState["cutscene_responder"];
             currentknotName = (string)story.variablesState["currentKnot"];
             // check for tags: they might trigger other events accordingly
             // story.currentTags: holds the tags for the single most recent line
@@ -104,14 +110,14 @@ public class DialogueManager : MonoBehaviour
                     stateTag = tag;
                     return;
                 }
-                HandleTag(tag, dialogueLine, dialogueLabel, speaker, responder);
+                HandleTag(tag, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
             }
             // lines that only contain tags / guides for Unity: return empty of whitespace string "" or \n
             // UI shouldn't be presented then or updated
             if (!string.IsNullOrWhiteSpace(dialogueLine))
             {
                 // update text on UI
-                GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder);
+                GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
                 firstBuiltUI = false;
             }
             Debug.Log(dialogueLine);
@@ -155,7 +161,7 @@ public class DialogueManager : MonoBehaviour
         ContinueOrExitStory();
     }
 
-    private void HandleTag(string tag, string dialogueLine, DialogueLabel dialogueLabel, string speaker, string responder)
+    private void HandleTag(string tag, string dialogueLine, DialogueLabel dialogueLabel, string speaker, string responder, string cutResponder, string cutSpeaker)
     {
         Debug.Log("TAG: " + tag + ", total tags: " + story.currentTags.Count);
         string[] code = tag.Split(": ");
@@ -193,7 +199,7 @@ public class DialogueManager : MonoBehaviour
                 }
                 Debug.Log("ACTIVE FACTORS+++++++++++++++: " + GameManager.Instance.GetCountFactorsActive());
 
-                GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder);
+                GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
                 firstBuiltUI = true;
             }
         }
@@ -218,7 +224,7 @@ public class DialogueManager : MonoBehaviour
         wheelValReady = true;
         wheelChoice = choice;
         Debug.Log("Choice passed to Dialogue manager: " + wheelChoice + " value ready: " + wheelValReady);
-        HandleTag(stateTag, dialogueLine, dialogueLabel, speaker, responder);
+        HandleTag(stateTag, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
         story.ChoosePathString("wheelOfLife.wheel_resolve");
         // Continue
         ContinueOrExitStory();

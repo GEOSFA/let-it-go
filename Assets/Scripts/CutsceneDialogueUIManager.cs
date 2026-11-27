@@ -9,15 +9,20 @@ public class CutsceneDialogueUIManager : DialogueUIManager
     [SerializeField] private Transform emoteIconRight;
     [SerializeField] private Transform continueBtnIndication;
 
-    protected override void BuildDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder)
+    protected override void BuildDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder, string cutResponder, string cutSpeaker)
     {
         dialogueBg.gameObject.SetActive(true);
         dialogueTxt.gameObject.SetActive(true);
         bool isSpeaker = dialogueLabel == DialogueLabel.Speaker;
-        dialogueTxt.text = isSpeaker ? speaker + ": " + text : responder + ": " + text;
+        bool isResponder = dialogueLabel == DialogueLabel.Responder;
+        bool isCutSpeaker = dialogueLabel == DialogueLabel.CutSpeaker;
+        bool isCutResponder = dialogueLabel == DialogueLabel.CutResponder;
+        dialogueTxt.text = isSpeaker ? speaker + ": " + text :
+           isResponder ? responder + ": " + text :
+           isCutResponder ? cutResponder + ": " + text : cutSpeaker + ": " + text;
         if (continueBtnIndication != null)
         { continueBtnIndication.gameObject.SetActive(true); }
-        if (isSpeaker)
+        if (isSpeaker || isCutSpeaker)
         {
             rightSprite.gameObject.SetActive(false);
             leftSprite.gameObject.SetActive(true);
@@ -29,13 +34,18 @@ public class CutsceneDialogueUIManager : DialogueUIManager
         }
     }
 
-    protected override void UpdateDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder)
+    protected override void UpdateDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder, string cutResponder, string cutSpeaker)
     {
         if (continueBtnIndication != null)
         { continueBtnIndication.gameObject.SetActive(true); }
         bool isSpeaker = dialogueLabel == DialogueLabel.Speaker;
-        dialogueTxt.text = isSpeaker ? speaker + ": " + text : responder + ": " + text;
-        if (isSpeaker)
+        bool isResponder = dialogueLabel == DialogueLabel.Responder;
+        bool isCutSpeaker = dialogueLabel == DialogueLabel.CutSpeaker;
+        bool isCutResponder = dialogueLabel == DialogueLabel.CutResponder;
+        dialogueTxt.text = isSpeaker ? speaker + ": " + text :
+           isResponder ? responder + ": " + text :
+           isCutResponder ? cutResponder + ": " + text : cutSpeaker + ": " + text;
+        if (isSpeaker || isCutSpeaker)
         {
             rightSprite.gameObject.SetActive(false);
             leftSprite.gameObject.SetActive(true);
