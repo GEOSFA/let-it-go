@@ -8,7 +8,7 @@ public class FactorChains : MonoBehaviour
     [SerializeField] private Transform neckChain;
     [SerializeField] private Transform armChain;
     [SerializeField] private Transform angleChain;
-    [SerializeField] private float waitAfterBreak = 2f;
+    [SerializeField] private float waitAfterBreak = 1f;
 
 
     // -------------------- GETTERS / SETTERS -----------------------------------

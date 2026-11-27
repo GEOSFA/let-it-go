@@ -1,6 +1,8 @@
 === cutscenes ===
 ~ currentKnot = "cutscenes"
-->wheelOfLife
+#UI: ACTIVE: Timeline
+#STATE: TIMELINE: currentTimelinePoint
+-> wheelOfLife
 
 === careerCutscenes ===
 = try1_cutscene1

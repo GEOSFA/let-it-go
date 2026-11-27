@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private string introDialogueKnotName; // init knot name in ink story, where the story starts
     private DialogueEvents dialogueEvents = new DialogueEvents(); // handles any events regarding the dialogues
     private Dictionary<LifeFactor, bool> factorsActive = new Dictionary<LifeFactor, bool>();
+    private float currentTimelinePoint = 0;
     //------------------------------ GETTERS / SETTERS ------------------------------
     public DialogueEvents GetDialogueEvents()
     {
@@ -21,6 +22,16 @@ public class GameManager : MonoBehaviour
     public int GetCountFactorsActive()
     {
         return factorsActive.Count;
+    }
+
+    public float GetCurrentTimelinePoint()
+    {
+        return currentTimelinePoint;
+    }
+
+    public void SetCurrentTimelinePoint(float newValue)
+    {
+        currentTimelinePoint = newValue;
     }
 
     void Awake()

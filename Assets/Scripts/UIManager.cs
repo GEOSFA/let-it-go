@@ -8,10 +8,9 @@ public class UIManager : MonoBehaviour
     [SerializeField] private DialogueUIManager mainDialogue;
     [SerializeField] private DialogueUIManager cutsceneDialogue;
     [SerializeField] private WheelOfLifeUI wheelOfLifeUI;
-    [SerializeField] private Transform timeline;
+    [SerializeField] private TimelineUI timeline;
     private Transform continueBtnIndicationBg;
     private Transform continueBtnIndicationCut;
-
     private InputAction continueAction;
 
     void OnDestroy()
@@ -98,6 +97,15 @@ public class UIManager : MonoBehaviour
             ActivateWheelOfLife(false);
             ActivateCutsceneDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
         }
+        else if (knotName == "cutscenes")
+        {
+            ActivateBackgroundDialogue(false);
+            ActivateMainDialogue(false);
+            ActivateWheelOfLife(false);
+            ActivateCutsceneDialogue(false);
+            timeline.gameObject.SetActive(true);
+
+        }
         else
         {
             ActivateBackgroundDialogue(false);
@@ -129,5 +137,10 @@ public class UIManager : MonoBehaviour
     {
         if (activate) wheelOfLifeUI.BuildUI();
         wheelOfLifeUI.gameObject.SetActive(activate);
+    }
+
+    public void MovePlayerToPoint(float currentTimelinePoint)
+    {
+        StartCoroutine(timeline.PlayerToPoint(currentTimelinePoint));
     }
 }

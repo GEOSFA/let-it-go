@@ -1,0 +1,55 @@
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class TimelineUI : MonoBehaviour
+{
+    [SerializeField] private Transform self;
+    [SerializeField] private List<Transform> negativePoints;
+    [SerializeField] private List<Transform> positivePoints;
+    [SerializeField] private List<Transform> pastVisits;
+    [SerializeField] private List<Transform> futureVisits;
+    private float waitForPlayerInPoint = 3f;
+    private float movementForce = 3f;
+
+    public IEnumerator PlayerToPoint(float currentTimelinePoint)
+    {
+        // find which targetPosition references the currentTimelinePoint
+        Transform targetPosition = FloatPointToTimelineObj(currentTimelinePoint);
+        while (Vector3.Distance(self.gameObject.transform.position, targetPosition.position) > 0.05f)
+        {
+            self.GetComponent<RectTransform>().anchoredPosition = Vector3.Lerp(self.GetComponent<RectTransform>().anchoredPosition, targetPosition.GetComponent<RectTransform>().anchoredPosition, Time.deltaTime * movementForce);
+            yield return null;
+        }
+
+        self.GetComponent<RectTransform>().anchoredPosition = targetPosition.GetComponent<RectTransform>().anchoredPosition;
+
+        // wait for camera to move to its point
+        yield return new WaitForSeconds(waitForPlayerInPoint);
+
+        DialogueManager.Instance.AfterPlayerInPlaceTimeline();
+    }
+    private Transform FloatPointToTimelineObj(float pointValue)
+    {
+        if (pointValue > 0)
+        {
+            // search in positive points
+            // each point is + 0.5 and player starts from zero, meaning 0.5, 1, 1.5, 2, ...
+            // i in list -> number: 0 -> 0.5, 1 -> 1, 2 -> 1.5, 3 -> 2
+            // i = 2 * number -1
+            int i = Mathf.RoundToInt(2 * pointValue - 1);
+            return positivePoints[i];
+        }
+        else
+        {
+            // search in negative points
+            // each point is -0.5 and player starts from zero, meaning -0.5, -1, -1.5,2, ...
+            // same as above but we don't need the negative indication, so we'll use absolute value
+            int i = Mathf.RoundToInt(2 * Mathf.Abs(pointValue) - 1);
+            return positivePoints[i];
+        }
+    }
+}
+

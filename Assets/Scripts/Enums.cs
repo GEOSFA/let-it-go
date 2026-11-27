@@ -49,3 +49,9 @@ public enum ChainType
     Arm,
     Angle
 }
+
+public enum StateType
+{
+    WHEEL,
+    TIMELINE
+}

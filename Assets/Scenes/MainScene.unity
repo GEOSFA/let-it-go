@@ -207,6 +207,10 @@ PrefabInstance:
       propertyPath: lifeFactor
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 3373232320560542277, guid: 01b0b5ab6ce082c469d3358bd46aabce, type: 3}
+      propertyPath: waitAfterBreak
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4632365589383247881, guid: 01b0b5ab6ce082c469d3358bd46aabce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -62
@@ -470,6 +474,10 @@ PrefabInstance:
       propertyPath: lifeFactor
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 3373232320560542277, guid: 01b0b5ab6ce082c469d3358bd46aabce, type: 3}
+      propertyPath: waitAfterBreak
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4632365589383247881, guid: 01b0b5ab6ce082c469d3358bd46aabce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -47
@@ -618,6 +626,7 @@ MonoBehaviour:
     value: {fileID: 742253102}
   - type: 6
     value: {fileID: 2087926380}
+  waitForCameraInPlace: 1
 --- !u!4 &512283611
 Transform:
   m_ObjectHideFlags: 0
@@ -2678,6 +2687,10 @@ PrefabInstance:
       propertyPath: lifeFactor
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 3373232320560542277, guid: 01b0b5ab6ce082c469d3358bd46aabce, type: 3}
+      propertyPath: waitAfterBreak
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4632365589383247881, guid: 01b0b5ab6ce082c469d3358bd46aabce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -260
@@ -2770,6 +2783,10 @@ PrefabInstance:
       propertyPath: angleChain
       value: 
       objectReference: {fileID: 271272760}
+    - target: {fileID: 3373232320560542277, guid: 01b0b5ab6ce082c469d3358bd46aabce, type: 3}
+      propertyPath: waitAfterBreak
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4632365589383247881, guid: 01b0b5ab6ce082c469d3358bd46aabce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -295
@@ -2943,6 +2960,10 @@ PrefabInstance:
       objectReference: {fileID: 1376564121}
     - target: {fileID: 3373232320560542277, guid: 01b0b5ab6ce082c469d3358bd46aabce, type: 3}
       propertyPath: lifeFactor
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3373232320560542277, guid: 01b0b5ab6ce082c469d3358bd46aabce, type: 3}
+      propertyPath: waitAfterBreak
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4632365589383247881, guid: 01b0b5ab6ce082c469d3358bd46aabce, type: 3}

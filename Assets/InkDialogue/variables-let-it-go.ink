@@ -13,5 +13,5 @@ VAR familiarTxt = ""
 VAR dialogueLabel = ""
 VAR currentTimelinePoint = 0
 VAR minNegativeValue = -4
-VAR stagGrowthVal = 1
+VAR stagGrowthVal = 0.5
 VAR chain = "all"

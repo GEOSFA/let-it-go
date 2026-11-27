@@ -101,7 +101,7 @@ public class DialogueManager : MonoBehaviour
             {
                 // State tag requires for the wheel to first has been spinned, but tags are handled
                 // linear
-                if (tag.Contains(TagType.STATE.ToString()) && !wheelValReady)
+                if (tag.Contains(TagType.STATE.ToString()) && tag.Contains(StateType.WHEEL.ToString()) && !wheelValReady)
                 {
                     Debug.Log("Value not ready yet...");
                     stateTag = tag;
@@ -206,10 +206,19 @@ public class DialogueManager : MonoBehaviour
         else if (code[0] == TagType.STATE.ToString())
         {
             Debug.Log("STATE TAG: " + stateTag + " code[2]: " + code[2]);
-            story.variablesState[code[2]] = wheelChoice;
-            Debug.Log((string)story.variablesState[code[2]]);
-            wheelValReady = false;
-            wheelChoice = "";
+            if (code[1] == StateType.WHEEL.ToString())
+            {
+                story.variablesState[code[2]] = wheelChoice;
+                Debug.Log((string)story.variablesState[code[2]]);
+                wheelValReady = false;
+                wheelChoice = "";
+            }
+            else if (code[1] == StateType.TIMELINE.ToString())
+            {
+                GameManager.Instance.SetCurrentTimelinePoint((float)story.variablesState[code[2]]);
+                Debug.Log("STATE TAG: code[2]: " + code[2]);
+                UIManager.Instance.MovePlayerToPoint((float)story.variablesState[code[2]]);
+            }
         }
         else if (code[0] == TagType.ANIMATION.ToString())
         {
@@ -227,6 +236,7 @@ public class DialogueManager : MonoBehaviour
         Debug.Log("Choice passed to Dialogue manager: " + wheelChoice + " value ready: " + wheelValReady);
         HandleTag(stateTag, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
         story.ChoosePathString("wheelOfLife.wheel_resolve");
+        currentknotName = "wheelOfLife";
         // Continue
         ContinueOrExitStory();
     }
@@ -240,6 +250,12 @@ public class DialogueManager : MonoBehaviour
     public void AfterCameraInPlace()
     {
         Debug.Log("+++++++++++ CAMERA IN PLACE ++++++++++++++");
+        ExitDialogueOrChoice();
+    }
+
+    public void AfterPlayerInPlaceTimeline()
+    {
+        Debug.Log("+++++++++++ PLAYER IN PLACE ++++++++++++++");
         ExitDialogueOrChoice();
     }
 }

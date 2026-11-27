@@ -31,6 +31,7 @@ Do you still wish for this ?
 What do you wish to do ?
     * [It's time to let this job go]
     ~ stagGrowthVal = 0.5
+    ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "all"
     ~ careerActive = false
     #CAMERA: SET UP: Career Init
@@ -38,6 +39,7 @@ What do you wish to do ?
     ->cutscenes
     * [I can't disappoint my family]
     ~ stagGrowthVal = -0.5
+    ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "none"
     ->cutscenes
     
@@ -47,13 +49,15 @@ What do you wish to do ?
 Do you think it's time to let this job go ?
     * [Yes]
     ~ stagGrowthVal = 0.5
+    ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "all"
     ~ careerActive = false
     #CAMERA: SET UP: Career Init
     #ANIMATION: Career: All
-    ->DONE
+    ->cutscenes
     * [No]
     ~ stagGrowthVal = -0.5
+    ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "none"
     ->cutscenes
     
@@ -64,10 +68,11 @@ Do you think it's time to let this job go ?
     ->careerDetachTry1.stability_or_stagnation
     * [Something else]
     ~ stagGrowthVal = 0.5
+    ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "neck"
     #CAMERA: SET UP: Career Init
     #ANIMATION: Career: Neck
-    ->DONE
+    ->cutscenes
     
 = stability_or_stagnation
 ~ currentKnot = "career"
@@ -75,11 +80,13 @@ Do you think it's time to let this job go ?
 It looks like stability, could it be stagnation ?
     * [Yes]
     ~ stagGrowthVal = 0.5
+    ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "neck"
     #CAMERA: SET UP: Career Init
     #ANIMATION: Career: Neck
-    ->DONE
+    ->cutscenes
     * [No]
     ~ stagGrowthVal = -0.5
+    ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "none"
     ->cutscenes
