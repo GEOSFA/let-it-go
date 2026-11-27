@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -104,7 +105,6 @@ public class UIManager : MonoBehaviour
             ActivateWheelOfLife(false);
             ActivateCutsceneDialogue(false);
             timeline.gameObject.SetActive(true);
-
         }
         else
         {

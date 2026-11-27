@@ -12,7 +12,7 @@ public class TimelineUI : MonoBehaviour
     [SerializeField] private List<Transform> positivePoints;
     [SerializeField] private List<Transform> pastVisits;
     [SerializeField] private List<Transform> futureVisits;
-    private float waitForPlayerInPoint = 3f;
+    private float waitForPlayerInPoint = 1.5f;
     private float movementForce = 3f;
 
     public IEnumerator PlayerToPoint(float currentTimelinePoint)

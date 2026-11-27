@@ -12,8 +12,8 @@ What was I thinking before I close my eyes ?
 -> wheelOfLife
 
 === wheelOfLife ===
-~ currentKnot = "wheelOfLife"
 {not familyActive && not loveActive && not educationActive && not careerActive && not friendshipActive: ->gameStagnant}
+~ currentKnot = "wheelOfLife"
 #CAMERA: SET UP: Player Init
 #UI: ACTIVE: WheelContainer
 // change variable value, according to spin the wheel UI
