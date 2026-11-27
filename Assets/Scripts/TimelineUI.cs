@@ -7,6 +7,7 @@ using UnityEngine;
 public class TimelineUI : MonoBehaviour
 {
     [SerializeField] private Transform self;
+    [SerializeField] private Transform center;
     [SerializeField] private List<Transform> negativePoints;
     [SerializeField] private List<Transform> positivePoints;
     [SerializeField] private List<Transform> pastVisits;
@@ -43,7 +44,7 @@ public class TimelineUI : MonoBehaviour
             Debug.Log("i:     " + i);
             return positivePoints[i];
         }
-        else
+        else if (pointValue < 0)
         {
             // search in negative points
             // each point is -0.5 and player starts from zero, meaning -0.5, -1, -1.5,2, ...
@@ -51,6 +52,10 @@ public class TimelineUI : MonoBehaviour
             int i = Mathf.RoundToInt(2 * Mathf.Abs(pointValue) - 1);
             Debug.Log("i:     " + i);
             return negativePoints[i];
+        }
+        else
+        {
+            return center;
         }
     }
 }
