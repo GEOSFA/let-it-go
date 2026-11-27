@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
@@ -18,9 +19,9 @@ public class CameraDirector : MonoBehaviour
     // a dictionary to have direct access in the value we seek every time
     private Dictionary<CameraPointType, Transform> cameraPointValues = new Dictionary<CameraPointType, Transform>();
     private float movementForce = 3f;
+    private Camera childCamera;
     private Transform currentTarget;
-    private bool moving = false;
-    private Camera mainCamera;
+    [SerializeField] private float waitForCameraInPlace = 2f;
     // ----------------------------- GETTERS / SETTERS -----------------------------------
     public Dictionary<CameraPointType, Transform> GetCameraPonits()
     {
@@ -35,7 +36,7 @@ public class CameraDirector : MonoBehaviour
             Instance = this;
         }
         else Destroy(gameObject);
-        mainCamera = Camera.main;
+        childCamera = GetComponentInChildren<Camera>();
         foreach (CameraPoint point in cameras)
         {
             cameraPointValues.Add(point.type, point.value);
@@ -51,24 +52,28 @@ public class CameraDirector : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        if (moving && currentTarget != null)
-        {
-            mainCamera.gameObject.transform.position = Vector3.Lerp(mainCamera.gameObject.transform.position, currentTarget.position, Time.deltaTime * movementForce);
-
-            // check if camera reached its position
-            if (Vector3.Distance(mainCamera.gameObject.transform.position, currentTarget.position) <= 0)
-            {
-                mainCamera.gameObject.transform.position = currentTarget.position;
-                moving = false;
-            }
-        }
-    }
 
     public void MoveCameraToPoint(Transform cameraTarget)
     {
         currentTarget = cameraTarget;
-        moving = true;
+
+        StartCoroutine(MoveRoutine());
+    }
+
+    private IEnumerator MoveRoutine()
+    {
+        // check if camera reached its position
+        while (Vector3.Distance(childCamera.gameObject.transform.position, currentTarget.position) > 0.05f)
+        {
+            childCamera.gameObject.transform.position = Vector3.Lerp(childCamera.gameObject.transform.position, currentTarget.position, Time.deltaTime * movementForce);
+            yield return null;
+        }
+
+        childCamera.gameObject.transform.position = currentTarget.position;
+
+        // wait for camera to move to its point
+        yield return new WaitForSeconds(waitForCameraInPlace);
+
+        DialogueManager.Instance.AfterCameraInPlace();
     }
 }

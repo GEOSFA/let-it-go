@@ -20,6 +20,7 @@ public class GameReset : MonoBehaviour
         if (DialogueManager.Instance != null) Destroy(DialogueManager.Instance.gameObject);
         if (UIManager.Instance != null) Destroy(UIManager.Instance.gameObject);
         if (CameraDirector.Instance != null) Destroy(CameraDirector.Instance.gameObject);
+        if (Graphics3DManager.Instance != null) Destroy(Graphics3DManager.Instance.gameObject);
         if (GameManager.Instance != null) Destroy(GameManager.Instance.gameObject);
 
         SceneManager.LoadScene(0);

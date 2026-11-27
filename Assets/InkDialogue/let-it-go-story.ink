@@ -32,9 +32,8 @@ What was I thinking before I close my eyes ?
 
 === gameStagnant ===
 ~ currentKnot = "gameStagnant"
-~ dialogueLabel = "speaker"
-~ speaker = "Self"
+~ dialogueLabel = "responder"
 #UI: ACTIVE: BackgroundDialogue
 {not familyActive && not loveActive && not educationActive && not careerActive && not friendshipActive: Stuck in a limbo.<>}
-Seems like I need a reset, let's try one more time from the top.
+Seems like you need a reset, let's try one more time from the top.
 -> DONE

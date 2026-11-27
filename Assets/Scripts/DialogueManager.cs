@@ -1,8 +1,5 @@
 using UnityEngine;
 using Ink.Runtime;
-using System;
-using System.Linq;
-using System.Collections.Generic;
 
 
 public class DialogueManager : MonoBehaviour
@@ -197,8 +194,6 @@ public class DialogueManager : MonoBehaviour
                 {
                     GameManager.Instance.GetFactorsActive().Add(LifeFactor.Friendship, true);
                 }
-                Debug.Log("ACTIVE FACTORS+++++++++++++++: " + GameManager.Instance.GetCountFactorsActive());
-
                 GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
                 firstBuiltUI = true;
             }
@@ -216,6 +211,12 @@ public class DialogueManager : MonoBehaviour
             wheelValReady = false;
             wheelChoice = "";
         }
+        else if (code[0] == TagType.ANIMATION.ToString())
+        {
+            Debug.Log("ANIMEATION TAG: code[2]: " + code[2]);
+            AnimationTag animationTag = new AnimationTag(code[1], code[2]);
+            animationTag.TakeAction();
+        }
     }
 
     private void WheelChoice(string choice)
@@ -228,5 +229,17 @@ public class DialogueManager : MonoBehaviour
         story.ChoosePathString("wheelOfLife.wheel_resolve");
         // Continue
         ContinueOrExitStory();
+    }
+
+    public void AfterChains()
+    {
+        Debug.Log("+++++++++++ CHAINS BROKE ++++++++++++++");
+        ContinueOrExitStory();
+    }
+
+    public void AfterCameraInPlace()
+    {
+        Debug.Log("+++++++++++ CAMERA IN PLACE ++++++++++++++");
+        ExitDialogueOrChoice();
     }
 }

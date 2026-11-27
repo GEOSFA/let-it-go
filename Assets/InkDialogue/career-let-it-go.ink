@@ -34,7 +34,7 @@ What do you wish to do ?
     ~ chain = "all"
     ~ careerActive = false
     #CAMERA: SET UP: Career Init
-    #ANIMATION: BREAK: All
+    #ANIMATION: Career: All
     ->cutscenes
     * [I can't disappoint my family]
     ~ stagGrowthVal = -0.5
@@ -50,8 +50,8 @@ Do you think it's time to let this job go ?
     ~ chain = "all"
     ~ careerActive = false
     #CAMERA: SET UP: Career Init
-    #ANIMATION: BREAK: All
-    ->cutscenes
+    #ANIMATION: Career: All
+    ->DONE
     * [No]
     ~ stagGrowthVal = -0.5
     ~ chain = "none"
@@ -66,8 +66,8 @@ Do you think it's time to let this job go ?
     ~ stagGrowthVal = 0.5
     ~ chain = "neck"
     #CAMERA: SET UP: Career Init
-    #ANIMATION: BREAK: Neck
-    ->cutscenes
+    #ANIMATION: Career: Neck
+    ->DONE
     
 = stability_or_stagnation
 ~ currentKnot = "career"
@@ -77,8 +77,8 @@ It looks like stability, could it be stagnation ?
     ~ stagGrowthVal = 0.5
     ~ chain = "neck"
     #CAMERA: SET UP: Career Init
-    #ANIMATION: BREAK: Neck
-    ->cutscenes
+    #ANIMATION: Career: Neck
+    ->DONE
     * [No]
     ~ stagGrowthVal = -0.5
     ~ chain = "none"

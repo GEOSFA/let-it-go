@@ -1,0 +1,53 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class FactorChains : MonoBehaviour
+{
+    [SerializeField] private LifeFactor lifeFactor;
+    [SerializeField] private Transform neckChain;
+    [SerializeField] private Transform armChain;
+    [SerializeField] private Transform angleChain;
+    [SerializeField] private float waitAfterBreak = 2f;
+
+
+    // -------------------- GETTERS / SETTERS -----------------------------------
+    public LifeFactor GetLifeFactor()
+    {
+        return lifeFactor;
+    }
+
+    public void BreakChains(ChainType chain)
+    {
+        StartCoroutine(BreakChainsRoutine(chain));
+    }
+
+    public IEnumerator BreakChainsRoutine(ChainType chain)
+    {
+        if (chain == ChainType.All)
+        {
+            // break all chains
+            Destroy(neckChain.gameObject);
+            Destroy(armChain.gameObject);
+            Destroy(angleChain.gameObject);
+        }
+        else if (chain == ChainType.Angle)
+        {
+            Destroy(angleChain.gameObject);
+        }
+        else if (chain == ChainType.Arm)
+        {
+            Destroy(angleChain.gameObject);
+        }
+        else if (chain == ChainType.Neck)
+        {
+            Destroy(neckChain.gameObject);
+        }
+
+        // wait for the break animation to play out
+        yield return new WaitForSeconds(waitAfterBreak);
+
+        // Inform the dialogue Manager that it can continue
+        DialogueManager.Instance.AfterChains();
+    }
+}

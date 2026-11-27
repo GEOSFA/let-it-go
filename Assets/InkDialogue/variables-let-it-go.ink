@@ -14,5 +14,4 @@ VAR dialogueLabel = ""
 VAR currentTimelinePoint = 0
 VAR minNegativeValue = -4
 VAR stagGrowthVal = 1
-VAR bond = ""
 VAR chain = "all"

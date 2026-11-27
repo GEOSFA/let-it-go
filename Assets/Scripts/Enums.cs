@@ -18,7 +18,8 @@ public enum TagType
     SCENE,
     UI,
     CAMERA,
-    STATE
+    STATE,
+    ANIMATION
 }
 
 public enum LifeFactor
@@ -39,4 +40,12 @@ public enum CameraPointType
     Education,
     Love,
     Friendship
+}
+
+public enum ChainType
+{
+    All,
+    Neck,
+    Arm,
+    Angle
 }
