@@ -1,5 +1,6 @@
 using UnityEngine;
 using Ink.Runtime;
+using System;
 
 
 public class DialogueManager : MonoBehaviour
@@ -205,9 +206,9 @@ public class DialogueManager : MonoBehaviour
         }
         else if (code[0] == TagType.STATE.ToString())
         {
-            Debug.Log("STATE TAG: " + stateTag + " code[2]: " + code[2]);
             if (code[1] == StateType.WHEEL.ToString())
             {
+                Debug.Log("STATE TAG: " + stateTag + " code[2]: " + code[2]);
                 story.variablesState[code[2]] = wheelChoice;
                 Debug.Log((string)story.variablesState[code[2]]);
                 wheelValReady = false;
@@ -215,9 +216,10 @@ public class DialogueManager : MonoBehaviour
             }
             else if (code[1] == StateType.TIMELINE.ToString())
             {
-                GameManager.Instance.SetCurrentTimelinePoint((float)story.variablesState[code[2]]);
-                Debug.Log("STATE TAG: code[2]: " + code[2]);
-                UIManager.Instance.MovePlayerToPoint((float)story.variablesState[code[2]]);
+                float floatValue = Convert.ToSingle(story.variablesState[code[2]]);
+                GameManager.Instance.SetCurrentTimelinePoint(floatValue);
+                Debug.Log("STATE TAG: variable from ink value: " + floatValue);
+                UIManager.Instance.MovePlayerToPoint(floatValue);
             }
         }
         else if (code[0] == TagType.ANIMATION.ToString())

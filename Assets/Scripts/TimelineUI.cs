@@ -40,6 +40,7 @@ public class TimelineUI : MonoBehaviour
             // i in list -> number: 0 -> 0.5, 1 -> 1, 2 -> 1.5, 3 -> 2
             // i = 2 * number -1
             int i = Mathf.RoundToInt(2 * pointValue - 1);
+            Debug.Log("i:     " + i);
             return positivePoints[i];
         }
         else
@@ -48,7 +49,8 @@ public class TimelineUI : MonoBehaviour
             // each point is -0.5 and player starts from zero, meaning -0.5, -1, -1.5,2, ...
             // same as above but we don't need the negative indication, so we'll use absolute value
             int i = Mathf.RoundToInt(2 * Mathf.Abs(pointValue) - 1);
-            return positivePoints[i];
+            Debug.Log("i:     " + i);
+            return negativePoints[i];
         }
     }
 }
