@@ -8,6 +8,7 @@ public abstract class ChoiceDialogueUIManager : DialogueUIManager
 {
     [SerializeField] protected Transform choicesTransform;
     [SerializeField] protected GameObject choiceBtnPrefab;
+    [SerializeField] protected Transform continueBtnIndication;
 
     void OnEnable()
     {
@@ -38,7 +39,10 @@ public abstract class ChoiceDialogueUIManager : DialogueUIManager
             }
         }
         Debug.Log("CHOICES CREATED");
-        // Cuscene Type doesn't have choices
+        if (continueBtnIndication != null)
+        {
+            continueBtnIndication.gameObject.SetActive(false);
+        }
     }
 
     protected virtual void OnChoiceSelected(int choiceIndex, string choiceTxt)

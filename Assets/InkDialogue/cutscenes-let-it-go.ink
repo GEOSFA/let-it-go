@@ -17,12 +17,66 @@
 {currentTimelinePoint == 1 && futureVisit.scene1 == 0: ->futureVisit.scene1}
 {currentTimelinePoint == 2 && futureVisit.scene2 == 0: ->futureVisit.scene2}
 -> wheelOfLife
+= custom_choices
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+I want to know about...
+    * {((not careerActive) or atLeastOneChainBrokeCar) and (not exploredCar)} [my Career]
+        ~ dialogueLabel = "cutscene_responder"
+         When you finally admitted that this job costed you more than it offered, you started handling things much differently. Uncle Larry was in his own world anyways... so you found sometime here and there to start developing other skills.
+         {not careerActive: Quiting eventually became inevitable.}
+         {not careerActive: With the few savings you had, you actually took advantage every minute you had, built your CV and started applying.}
+         {not careerActive: It wasn't all roses, and the home situation didn't help, but eventually you grew strong ! I am still suprised of the creative ways you handled yourself in interviews with this CV. }
+         Finally, you found something else. But more importantly you were more than ever ready to face whatever would come your way.
+         ~ exploredCar = true
+    ->wheelOfLife
+    * {((not familyActive) or atLeastOneChainBrokeFam) and (not exploredFam)} [my Family]
+        ~ dialogueLabel = "cutscene_responder"
+        Among other things, I know that the living situation in your mind was "saving some expenses", but sooner or later you realized that the environment didn't leave you any energy to do anything else. 
+        You are leaving soon, to be honest...
+        But a new one awaits for you nearby too.
+        {familyActive: I wish I could tell you that they somehow changed and realized their impact on you when you left, but that would be a lie.}
+        {familyActive: You no longer talk that much either... They got tired when you stopped picking up the phone with every little inconvenience that was happening since you left}
+        Friends are now your Family ! And they are they best one you could ask for.
+        Silence still sometimes gets you, but are getting used to it slowly !
+        ~ exploredFam = true
+    ->wheelOfLife
+    * {((not familyActive) or atLeastOneChainBrokeFam) and (not exploredFam)} [my Education]
+        ~ dialogueLabel = "cutscene_responder"
+        You already know it, but you do most of the work alone anyways... You don't need a title or a degree, a grade and a number to tell you when you are doing a good job.
+        While working on your new skills, you came across people with different backgrounds and eventually you understood that there is no right way to reach your success.
+        Courses, youtube videos, some debates among friends, online communities and a background in a challenging field was all you required to realize that it's more about what interests you and in which environment, that really matters to you, you wish to be.
+        ~ exploredEdu = true
+        ->wheelOfLife
+        * {((not loveActive) or atLeastOneChainBrokeLov) and (not exploredLov)} [my Love]
+        ~ dialogueLabel = "cutscene_responder"
+        To be fair, you no longer care about these stuff ! 
+        Haha !
+        I won't tell what's coming ! But I will give you this.
+        Whatever happened eventually is processed and slowly is healing. New environments bring new people.
+        New identity, brings new people, new habits bring new people...
+        You got the point, I thik. Whatever comes, whenever it comes, it's no longer anxiety that you have to say and do the right thing, but it's also not an indifference to cover loneliness.
+        Upon opportunities that arise, you actually have the skills to pause and decide what you want to do with it.
+        ~ exploredLov = true
+        ->wheelOfLife
+        * {((not friendshipActive) or atLeastOneChainBrokeFri) and (not exploredFri)} [my Love]
+        ~ dialogueLabel = "cutscene_responder"
+        1 month from now, the bakery next to work, will close ! 
+        In more or less 2 months further, an other owner will come around and open a bakery again.
+        Don't think too much your old routines !
+        Go and give it a try !
+        Not what you expect, both pasteries and the employees.
+        A job is not their entire identity, but treats are delicious.
+        The baker girl will be your first friend, while you transition in other factors of your life.
+        Rather intresting are the bakers !
+        ~ exploredFri = true
+        ->wheelOfLife
+->wheelOfLife
 = scene1
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "40s Self"
 Slowly letting go of the heaviness I see. There are still a lot to be done, but why don't I entertain that curiosity of yours about the future ?
-// should somehow make choices with the factors they have let go
-->wheelOfLife
+->custom_choices
 = scene2
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "60s Self"
@@ -33,8 +87,7 @@ You broken or something ?
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "60s Self"
 You are judging... judge all you want ! I know you do ! I know everything that has already happened ! So, why don't you tell me what you wish to know ?
-// should somehow make choices with the factors they have let go
-->wheelOfLife
+->custom_choices
 
 === pastVisit ===
 #SCENE: LOAD: CutScene

@@ -2,7 +2,7 @@ using Ink.Runtime;
 using UnityEngine;
 using System.Collections.Generic;
 
-public class BgDialogueUIManager : ChoiceDialogueUIManager
+public class BgDialogueUIManager : DialogueUIManager
 {
     [SerializeField] private Transform continueBtnIndication;
     [SerializeField] private Transform cutsceneContinueBtn;
@@ -22,7 +22,6 @@ public class BgDialogueUIManager : ChoiceDialogueUIManager
         {
             dialogueTxt.text = text;
         }
-        if (choicesTransform != null) choicesTransform.gameObject.SetActive(true);
     }
 
     protected override void UpdateDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder, string cutResponder = "", string cutSpeaker = "")
@@ -40,10 +39,8 @@ public class BgDialogueUIManager : ChoiceDialogueUIManager
         }
     }
 
-    protected override void BuildChoices(List<Choice> choices)
+    protected override void ClearDialogue()
     {
-        continueBtnIndication.gameObject.SetActive(false);
-        base.BuildChoices(choices);
-        cutsceneContinueBtn.gameObject.SetActive(false);
+        throw new System.NotImplementedException();
     }
 }

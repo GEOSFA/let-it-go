@@ -1,13 +1,12 @@
 using UnityEngine;
 
 
-public class CutsceneDialogueUIManager : DialogueUIManager
+public class CutsceneDialogueUIManager : ChoiceDialogueUIManager
 {
     [SerializeField] private Transform leftSprite;
     [SerializeField] private Transform rightSprite;
     [SerializeField] private Transform emoteIconLeft;
     [SerializeField] private Transform emoteIconRight;
-    [SerializeField] private Transform continueBtnIndication;
 
     protected override void BuildDialogueUI(string knotName, string text, DialogueLabel dialogueLabel, string speaker, string responder, string cutResponder, string cutSpeaker)
     {

@@ -73,6 +73,7 @@ Do you think it's time to let this job go ?
     ~ stagGrowthVal = 0.5
     ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "neck"
+    ~ atLeastOneChainBrokeCar = true
     #CAMERA: SET UP: Career Init
     #ANIMATION: Career: Neck
     ->cutscenes
@@ -85,6 +86,7 @@ It looks like stability, could it be stagnation ?
     ~ stagGrowthVal = 0.5
     ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "neck"
+    ~ atLeastOneChainBrokeCar = true
     #CAMERA: SET UP: Career Init
     #ANIMATION: Career: Neck
     ->cutscenes
