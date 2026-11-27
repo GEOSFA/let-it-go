@@ -1,58 +1,63 @@
 === careerDetachTry1 ===
 = 3_years_wishes
+~ currentKnot = "career"
 3 years is a long time, what was my wish to be before all that ?
-    * I wished for a different life
+    * [I wished for a different life]
     ->careerDetachTry1.do_you_still_wish
-    * I had spark before starting this job, despite the setbacks
+    * [I had spark before starting this job, despite the setbacks]
     ->careerDetachTry1.do_you_still_wish
-    * Felt like my brain was working before all this, now it's just stuck on the same things again and again
+    * [Felt like my brain was working before all this, now it's just stuck on the same things again and again]
     ->careerDetachTry1.do_you_still_wish
     
 = do_you_still_wish
+~ currentKnot = "career"
 Do you still wish for this ?
-    * Yes
+    * [Yes]
     ->careerDetachTry1.do_you_let_this_job_go
-    * No
+    * [No]
     ->careerDetachTry1.what_do_you_wish_for
     
 = ask_anyways 
-    * Yes
+    * [Yes]
     ->careerCutscenes.try1_cutscene1
-    * No
+    * [No]
     ->careerDetachTry1.stability_or_stagnation
     
 = break_all_chains_vs_attached
+~ currentKnot = "career"
 What do you wish to do ?
-    * It's time to let this job go
+    * [It's time to let this job go]
     ~ stagGrowthVal = 0.5
     ~ chain = "all"
     ~ careerActive = false
     #CAMERA: SET UP: Career Init
     #ANIMATION: BREAK: All
     ->cutscenes
-    * I can't disappoint my family
+    * [I can't disappoint my family]
     ~ stagGrowthVal = -0.5
     ~ chain = "none"
     ->cutscenes
     
 = do_you_let_this_job_go
+~ currentKnot = "career"
 Do you think it's time to let this job go ?
-    * Yes
+    * [Yes]
     ~ stagGrowthVal = 0.5
     ~ chain = "all"
     ~ careerActive = false
     #CAMERA: SET UP: Career Init
     #ANIMATION: BREAK: All
     ->cutscenes
-    * No
+    * [No]
     ~ stagGrowthVal = -0.5
     ~ chain = "none"
     ->cutscenes
     
 = what_do_you_wish_for
-    * This job
+~ currentKnot = "career"
+    * [This job]
     ->careerDetachTry1.stability_or_stagnation
-    * Something else
+    * [Something else]
     ~ stagGrowthVal = 0.5
     ~ chain = "neck"
     #CAMERA: SET UP: Career Init
@@ -60,14 +65,15 @@ Do you think it's time to let this job go ?
     ->cutscenes
     
 = stability_or_stagnation
+~ currentKnot = "career"
 It looks like stability, could it be stagnation ?
-    * Yes
+    * [Yes]
     ~ stagGrowthVal = 0.5
     ~ chain = "neck"
     #CAMERA: SET UP: Career Init
     #ANIMATION: BREAK: Neck
     ->cutscenes
-    * No
+    * [No]
     ~ stagGrowthVal = -0.5
     ~ chain = "none"
     ->cutscenes

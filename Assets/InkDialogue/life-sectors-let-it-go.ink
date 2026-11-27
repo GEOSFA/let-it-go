@@ -62,9 +62,21 @@
 ~ dialogueLabel = "responder"
 {->detach_career_try_1 | ->detach_career_try_2 | ->detach_career_try_3}
 = detach_career_try_1
-{responder == "Familiar Voice":{familiarTxt}<>}This is the career node 1
-+ [BACK TO WHEEL]
-->wheelOfLife
+{responder == "Familiar Voice":{familiarTxt}<>}Career... The last couple of years you had some setbacks at work and you finally gave in and joined the family business after a series of rejection emails you received while trying to get a job on your own. It wasn't really your cup of tea, but you couldn't stay without a job much longer. That was 3 years ago. Uncle Larry welcomed you with open arms, you were good with numbers anyway.Lately, something bothers you inside, longing for something different and the days are heavier and heavier...
+* [It's just a busy season... I had stability for 3 years now, why are you complaining ?]
+    ** [I am tired, longing for something else]
+    ->careerDetachTry1.3_years_wishes
+    ** [Nevermind, stability is good]
+    ->careerDetachTry1.stability_or_stagnation
+* [3 years is a long time, what was my wish to be before all that ?]
+    ->careerDetachTry1.3_years_wishes
+* [I've been focused on work for the last 3 years, maybe I need a couple days off]
+    Uncle Larry isn't known for giving days off... You are the only one he can count on anyways...
+    ** [Ask Anyways]
+    ->careerCutscenes.try1_cutscene1
+    ** [You aren't wrong, the first year I was working 7/7]
+    ->careerDetachTry1.ask_anyways
+
 = detach_career_try_2
 {responder == "Familiar Voice":{familiarTxt}<>}This is the career node 2
 + [BACK TO WHEEL]
