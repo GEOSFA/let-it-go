@@ -47,7 +47,8 @@ public enum ChainType
     All,
     Neck,
     Arm,
-    Angle
+    Angle,
+    None
 }
 
 public enum StateType

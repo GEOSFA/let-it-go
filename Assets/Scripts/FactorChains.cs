@@ -43,6 +43,10 @@ public class FactorChains : MonoBehaviour
         {
             Destroy(neckChain.gameObject);
         }
+        else
+        {
+            Debug.Log("It's a NONE TYPE CHAIN");
+        }
 
         // wait for the break animation to play out
         yield return new WaitForSeconds(waitAfterBreak);

@@ -19,7 +19,8 @@ Do you still wish for this ?
     * [No]
     ->careerDetachTry1.what_do_you_wish_for
     
-= ask_anyways 
+= ask_anyways
+Ask anyway ?
     * [Yes]
     ->careerCutscenes.try1_cutscene1
     * [No]
@@ -30,7 +31,7 @@ Do you still wish for this ?
 ~ dialogueLabel = "responder"
 What do you wish to do ?
     * [It's time to let this job go]
-    ~ stagGrowthVal = 1
+    ~ stagGrowthVal = 0.5
     ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "all"
     ~ careerActive = false
@@ -38,9 +39,10 @@ What do you wish to do ?
     #ANIMATION: Career: All
     ->cutscenes
     * [I can't disappoint my family]
-    ~ stagGrowthVal = -1
-    ~ currentTimelinePoint += stagGrowthVal
+    ~ stagGrowthVal = 0.5
+    ~ currentTimelinePoint -= stagGrowthVal
     ~ chain = "none"
+    #ANIMATION: Career: None
     ->cutscenes
     
 = do_you_let_this_job_go
@@ -56,9 +58,10 @@ Do you think it's time to let this job go ?
     #ANIMATION: Career: All
     ->cutscenes
     * [No]
-    ~ stagGrowthVal = -0.5
-    ~ currentTimelinePoint += stagGrowthVal
+    ~ stagGrowthVal = 0.5
+    ~ currentTimelinePoint -= stagGrowthVal
     ~ chain = "none"
+    #ANIMATION: Career: None
     ->cutscenes
     
 = what_do_you_wish_for
@@ -86,7 +89,8 @@ It looks like stability, could it be stagnation ?
     #ANIMATION: Career: Neck
     ->cutscenes
     * [No]
-    ~ stagGrowthVal = -0.5
-    ~ currentTimelinePoint += stagGrowthVal
+    ~ stagGrowthVal = 0.5
+    ~ currentTimelinePoint -= stagGrowthVal
     ~ chain = "none"
+    #ANIMATION: Career: None
     ->cutscenes

@@ -9,7 +9,7 @@
 {currentTimelinePoint < -4: ->gameStagnant}
 -> wheelOfLife
 
-=== futureVisit ==
+=== futureVisit ===
 #SCENE: LOAD: CutScene
 #UI: ACTIVE: CutsceneDialogue
 #CAMERA: SET UP: Cutscene Init
@@ -43,7 +43,6 @@ You are judging... judge all you want ! I know you do ! I know everything that h
 ~ currentKnot = "pastVisit"
 {currentTimelinePoint == -1 && pastVisit.scene1 == 0: ->pastVisit.scene1}
 {currentTimelinePoint == -2 && pastVisit.scene2 == 0: ->pastVisit.scene2}
-in past visit
 -> wheelOfLife
 = scene1
 ~ dialogueLabel = "cutscene_responder"

@@ -11,7 +11,8 @@ public class AnimationTag : Tag
     {
         ChainType chain = base.where == ChainType.All.ToString() ? ChainType.All :
         base.where == ChainType.Angle.ToString() ? ChainType.Angle :
-        base.where == ChainType.Arm.ToString() ? ChainType.Arm : ChainType.Neck;
+        base.where == ChainType.Arm.ToString() ? ChainType.Arm :
+        base.where == ChainType.Neck.ToString() ? ChainType.Neck : ChainType.None;
         Graphics3DManager.Instance.BreakChains(base.action, chain);
     }
 }
