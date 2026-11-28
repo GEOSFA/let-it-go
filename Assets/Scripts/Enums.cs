@@ -19,7 +19,8 @@ public enum TagType
     UI,
     CAMERA,
     STATE,
-    ANIMATION
+    ANIMATION,
+    ELEMENT
 }
 
 public enum LifeFactor
@@ -57,8 +58,14 @@ public enum StateType
     TIMELINE
 }
 
+public enum ElementType
+{
+    EMOTE,
+    CHARACTER2D,
+    ELEMENT2D
+}
 
-public enum EMOTE
+public enum EmoteType
 {
     Angry,
     Confused,
@@ -70,5 +77,33 @@ public enum EMOTE
     SecondChance,
     Tumbleweeds,
     Wise,
+    Clear
+}
+
+public enum Character2DType
+{
+    Self,
+    InnerVoice,
+    KidSelf,
+    TeenSelf,
+    Self40s,
+    Self60s,
+    UncleLarry,
+    Mother,
+    TopClassGuy,
+    Nancy
+}
+
+public enum Element2DType
+{
+    Armchair,
+    Window,
+    PC,
+    OfficeChair,
+    KitchenTable,
+    DateSign,
+    Cactus,
+    FlowerGive,
+    FloawersGive,
     Clear
 }

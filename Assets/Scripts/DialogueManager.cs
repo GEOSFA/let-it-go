@@ -230,6 +230,22 @@ public class DialogueManager : MonoBehaviour
             AnimationTag animationTag = new AnimationTag(code[1], code[2]);
             animationTag.TakeAction();
         }
+        else if (code[0] == TagType.ELEMENT.ToString())
+        {
+            if (code[1] == ElementType.CHARACTER2D.ToString())
+            {
+                Graphics2DManager.Instance.LoadCharacter(code[2], dialogueLabel);
+            }
+            if (code[1] == ElementType.EMOTE.ToString())
+            {
+                Debug.Log("++++++++++++++++++ emote");
+                Graphics2DManager.Instance.LoadEmote(code[2], dialogueLabel);
+            }
+            if (code[1] == ElementType.ELEMENT2D.ToString())
+            {
+                Graphics2DManager.Instance.LoadElement(code[2], dialogueLabel);
+            }
+        }
     }
 
     private void WheelChoice(string choice)
