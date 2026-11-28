@@ -19,7 +19,7 @@ public class DialogueManager : MonoBehaviour
     private bool wheelValReady = false;
     private string wheelChoice = "";
     private string stateTag = "";
-    private bool firstBuiltUI = true;
+    private bool isFirstBuiltUI = true;
     private bool gameReset = false;
     void OnDisable()
     {
@@ -112,11 +112,11 @@ public class DialogueManager : MonoBehaviour
             }
             // lines that only contain tags / guides for Unity: return empty of whitespace string "" or \n
             // UI shouldn't be presented then or updated
-            if (!string.IsNullOrWhiteSpace(dialogueLine))
+            if (!string.IsNullOrWhiteSpace(dialogueLine) && !isFirstBuiltUI)
             {
                 // update text on UI
                 GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
-                firstBuiltUI = false;
+                Debug.Log("~~~~~~~~~~~~~~ UPDATE BUILD");
             }
             Debug.Log(dialogueLine);
             // continue the story
@@ -138,6 +138,7 @@ public class DialogueManager : MonoBehaviour
         {
             // exit 
             Debug.Log("Exiting Line Dialogue");
+            isFirstBuiltUI = false;
             if (gameReset)
             {
                 story.ResetState();
@@ -170,43 +171,35 @@ public class DialogueManager : MonoBehaviour
         }
         else if (code[0] == TagType.UI.ToString())
         {
+            isFirstBuiltUI = true;
             float currentPoints = GameManager.Instance.GetCurrentTimelinePoint();
-            if (currentPoints != 1 && currentPoints != 2 && currentPoints != -1 && currentPoints != -2 && currentPoints != 0)
+            if (currentPoints == 1 || currentPoints == 2 || currentPoints == -1 || currentPoints == -2 || currentPoints == 0)
             {
-                GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
-                firstBuiltUI = true;
-            }
-            else
-            {
-                // inform UI: update UI or if not already active, activate it
-                if (!firstBuiltUI)
-                { // clean up state
-                    GameManager.Instance.GetFactorsActive().Clear();
-                    // check factors status from ink: if deactivated we don't have to add them
-                    if ((bool)story.variablesState["loveActive"])
-                    {
-                        GameManager.Instance.GetFactorsActive().Add(LifeFactor.Love, true);
-                    }
-                    if ((bool)story.variablesState["familyActive"])
-                    {
-                        GameManager.Instance.GetFactorsActive().Add(LifeFactor.Family, true);
-                    }
-                    if ((bool)story.variablesState["educationActive"])
-                    {
-                        GameManager.Instance.GetFactorsActive().Add(LifeFactor.Education, true);
-                    }
-                    if ((bool)story.variablesState["careerActive"])
-                    {
-                        GameManager.Instance.GetFactorsActive().Add(LifeFactor.Career, true);
-                    }
-                    if ((bool)story.variablesState["friendshipActive"])
-                    {
-                        GameManager.Instance.GetFactorsActive().Add(LifeFactor.Friendship, true);
-                    }
-                    GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
-                    firstBuiltUI = true;
+                GameManager.Instance.GetFactorsActive().Clear();
+                // check factors status from ink: if deactivated we don't have to add them
+                if ((bool)story.variablesState["loveActive"])
+                {
+                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Love, true);
+                }
+                if ((bool)story.variablesState["familyActive"])
+                {
+                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Family, true);
+                }
+                if ((bool)story.variablesState["educationActive"])
+                {
+                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Education, true);
+                }
+                if ((bool)story.variablesState["careerActive"])
+                {
+                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Career, true);
+                }
+                if ((bool)story.variablesState["friendshipActive"])
+                {
+                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Friendship, true);
                 }
             }
+            GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
+            Debug.Log("~~~~~~~~~~~~~~ FIRST BUILD");
         }
         else if (code[0] == TagType.CAMERA.ToString())
         {

@@ -1,5 +1,6 @@
 === disclaimer ===
 ~ currentKnot = "disclaimer"
+#UI: ACTIVE: BackgroundDialogue
 The game explores introspective themes, including relationships, failure, personal struggle, self-doubt, growth and stagnation along with other difficult family, work or a person's broader environment circumstances, that may be emotially heavy or triggering for some players. Take care of yourself and step away if needed.
 
 This is a work of fiction. Any resemblance to actual events, locales, or persons, living or dead, is purely coincidental.
