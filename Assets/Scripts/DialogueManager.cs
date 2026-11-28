@@ -21,6 +21,7 @@ public class DialogueManager : MonoBehaviour
     private string stateTag = "";
     private bool isFirstBuiltUI = true;
     private bool gameReset = false;
+    private bool chainsHappended = false;
     void OnDisable()
     {
         GameManager.Instance.GetDialogueEvents().onEnterDialogue -= EnterDialogue;
@@ -84,6 +85,7 @@ public class DialogueManager : MonoBehaviour
         {
             // Read next line
             dialogueLine = story.Continue();
+            currentknotName = (string)story.variablesState["currentKnot"];
             Debug.Log("in Knot: " + currentknotName);
             Debug.Log("NEW LINE: ........" + dialogueLine);
             // read the following variables from ink: dialogueLabel, speaker, responder
@@ -94,7 +96,7 @@ public class DialogueManager : MonoBehaviour
             responder = (string)story.variablesState["responder"];
             cutSpeaker = (string)story.variablesState["cutscene_speaker"];
             cutResponder = (string)story.variablesState["cutscene_responder"];
-            currentknotName = (string)story.variablesState["currentKnot"];
+
             // check for tags: they might trigger other events accordingly
             // story.currentTags: holds the tags for the single most recent line
             // do the stuff the tags say
@@ -246,6 +248,7 @@ public class DialogueManager : MonoBehaviour
     public void AfterChains()
     {
         Debug.Log("+++++++++++ CHAINS BROKE ++++++++++++++");
+        chainsHappended = true;
         ContinueOrExitStory();
     }
 
@@ -258,6 +261,17 @@ public class DialogueManager : MonoBehaviour
     public void AfterPlayerInPlaceTimeline()
     {
         Debug.Log("+++++++++++ PLAYER IN PLACE ++++++++++++++");
-        ExitDialogueOrChoice();
+        if (!chainsHappended)
+        {
+            Debug.Log("+++++++++++ CONTINUE STORY ++++++++++++++");
+            ContinueOrExitStory();
+        }
+        else
+        {
+            Debug.Log("+++++++++++ EXIT STORY ++++++++++++++");
+            chainsHappended = false;
+            ExitDialogueOrChoice();
+        }
+
     }
 }

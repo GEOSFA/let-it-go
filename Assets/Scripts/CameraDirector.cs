@@ -21,7 +21,7 @@ public class CameraDirector : MonoBehaviour
     private float movementForce = 3f;
     private Camera childCamera;
     private Transform currentTarget;
-    [SerializeField] private float waitForCameraInPlace = 2f;
+    [SerializeField] private float waitForCameraInPlace = 1f;
     // ----------------------------- GETTERS / SETTERS -----------------------------------
     public Dictionary<CameraPointType, Transform> GetCameraPonits()
     {

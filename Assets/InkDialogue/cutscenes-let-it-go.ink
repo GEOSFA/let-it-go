@@ -134,6 +134,79 @@ It doesn't exactly work like that in real life...
 ~ cutscene_responder = "Kid Self"
 I met the old timer, they say it's possible ! This is your second chance, don't throw it away !
 ~ currentTimelinePoint = 0
+//kid supposed to be giving you a second chance, but I worried since cutscene plays after the points are received meaning after the possible deactivation of a factor, that the player might just hit their last factor try. So kid had to activate at least 2 sectors again, since you need 2 points to reach to growth
+// when are we doing this ? -> if only 2 active sectors or less
+
+// check in inactive factors if at least one chain has been broken
+// that means they broke 1 or 2, they still have 1 or 2 tries in each
+// so let's asume the worse and say 1, but we should open 1 more factor
+// but we don't want any of those that the player broke all the chains
+// give them 1 sector randomly of those that are left if 2 or 1 remained, 
+// or give 2 if none is active: 
+// technically from those that active variable is false and breakAllChains variable is false
+// build a list with all the inactive factors
+    ~ temp inactive = ()
+    {(not loveActive) && (not allChainBrokenLov): 
+    ~inactive += Love
+    }
+    {(not careerActive) && (not allChainBrokenCar): 
+    ~inactive += Career
+    }
+    {(not familyActive) && (not allChainBrokenFam): 
+    ~inactive += Family
+    }
+    {(not educationActive) && (not allChainBrokenEdu): 
+    ~inactive += Education
+    }
+    {(not friendshipActive) && (not allChainBrokenFri): 
+    ~inactive += Friendship
+    }
+    
+    // select 2 randomly
+    ~ temp factor1 = LIST_RANDOM(inactive)
+    ~ inactive -= factor1
+    ~ temp factor2 = LIST_RANDOM(inactive)
+    
+    ~ temp selected = factor1 + factor2
+    ~ temp selecFactor = LIST_RANDOM(selected)
+    ~ temp totalInactive = LIST_COUNT(inactive)
+    
+    {( totalInactive >= 2) && (totalInactive < 5):
+        {factor1 ? Love: 
+        ~ loveActive = true
+        }
+        {factor1 ? Career: 
+        ~ careerActive = true
+        }
+        {factor1 ? Family: 
+        ~ familyActive = true
+        }
+        {factor1 ? Education: 
+        ~ educationActive = true
+        }
+        {factor1 ? Friendship: 
+        ~ friendshipActive = true
+        }
+    }
+    
+    {LIST_COUNT(inactive) == 5:
+         // set only those 2 back true
+         {selected ? Love: 
+        ~ loveActive = true
+        }
+        {selected ? Career: 
+        ~ careerActive = true
+        }
+        {selected ? Family: 
+        ~ familyActive = true
+        }
+        {selected ? Education: 
+        ~ educationActive = true
+        }
+        {selected ? Friendship: 
+        ~ friendshipActive = true
+        }
+    }
 ->cutscenes
 
 === careerCutscenes ===

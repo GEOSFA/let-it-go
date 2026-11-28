@@ -12,14 +12,14 @@ public class TimelineUI : MonoBehaviour
     [SerializeField] private List<Transform> positivePoints;
     [SerializeField] private List<Transform> pastVisits;
     [SerializeField] private List<Transform> futureVisits;
-    private float waitForPlayerInPoint = 1.5f;
+    private float waitForPlayerInPoint = 1f;
     private float movementForce = 3f;
 
     public IEnumerator PlayerToPoint(float currentTimelinePoint)
     {
         // find which targetPosition references the currentTimelinePoint
         Transform targetPosition = FloatPointToTimelineObj(currentTimelinePoint);
-        while (Vector3.Distance(self.gameObject.transform.position, targetPosition.position) > 0.05f)
+        while (Vector3.Distance(self.GetComponent<RectTransform>().anchoredPosition, targetPosition.GetComponent<RectTransform>().anchoredPosition) > 0.05f)
         {
             self.GetComponent<RectTransform>().anchoredPosition = Vector3.Lerp(self.GetComponent<RectTransform>().anchoredPosition, targetPosition.GetComponent<RectTransform>().anchoredPosition, Time.deltaTime * movementForce);
             yield return null;

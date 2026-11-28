@@ -1,3 +1,4 @@
+LIST Factors = Love, Career, Family, Education, Friendship
 VAR currentKnot = ""
 VAR lifeFactor = ""
 VAR familyActive = true
