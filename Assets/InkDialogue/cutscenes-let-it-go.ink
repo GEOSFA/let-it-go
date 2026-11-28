@@ -21,7 +21,7 @@
 ~ dialogueLabel = "cutscene_speaker"
 ~ cutscene_speaker = "Self"
 I want to know about...
-    * {((not careerActive) or atLeastOneChainBrokeCar) and (not exploredCar)} [my Career]
+    * {(((not careerActive) and allChainBrokenCar) or atLeastOneChainBrokeCar) and (not exploredCar)} [my Career]
         ~ dialogueLabel = "cutscene_responder"
          When you finally admitted that this job costed you more than it offered, you started handling things much differently. Uncle Larry was in his own world anyways... so you found sometime here and there to start developing other skills.
          {not careerActive: Quiting eventually became inevitable.}
@@ -30,7 +30,7 @@ I want to know about...
          Finally, you found something else. But more importantly you were more than ever ready to face whatever would come your way.
          ~ exploredCar = true
     ->wheelOfLife
-    * {((not familyActive) or atLeastOneChainBrokeFam) and (not exploredFam)} [my Family]
+    * {(((not familyActive) and allChainBrokenFam) or atLeastOneChainBrokeFam) and (not exploredFam)} [my Family]
         ~ dialogueLabel = "cutscene_responder"
         Among other things, I know that the living situation in your mind was "saving some expenses", but sooner or later you realized that the environment didn't leave you any energy to do anything else. 
         You are leaving soon, to be honest...
@@ -41,14 +41,14 @@ I want to know about...
         Silence still sometimes gets you, but are getting used to it slowly !
         ~ exploredFam = true
     ->wheelOfLife
-    * {((not familyActive) or atLeastOneChainBrokeFam) and (not exploredFam)} [my Education]
+    * {(((not educationActive) and allChainBrokenEdu) or atLeastOneChainBrokeEdu) and (not exploredEdu)} [my Education]
         ~ dialogueLabel = "cutscene_responder"
         You already know it, but you do most of the work alone anyways... You don't need a title or a degree, a grade and a number to tell you when you are doing a good job.
         While working on your new skills, you came across people with different backgrounds and eventually you understood that there is no right way to reach your success.
         Courses, youtube videos, some debates among friends, online communities and a background in a challenging field was all you required to realize that it's more about what interests you and in which environment, that really matters to you, you wish to be.
         ~ exploredEdu = true
         ->wheelOfLife
-        * {((not loveActive) or atLeastOneChainBrokeLov) and (not exploredLov)} [my Love]
+        * {(((not loveActive) and allChainBrokenLov) or atLeastOneChainBrokeLov) and (not exploredLov)} [my Love]
         ~ dialogueLabel = "cutscene_responder"
         To be fair, you no longer care about these stuff ! 
         Haha !
@@ -59,7 +59,7 @@ I want to know about...
         Upon opportunities that arise, you actually have the skills to pause and decide what you want to do with it.
         ~ exploredLov = true
         ->wheelOfLife
-        * {((not friendshipActive) or atLeastOneChainBrokeFri) and (not exploredFri)} [my Love]
+        * {(((not friendshipActive) and allChainBrokenFri) or atLeastOneChainBrokeFri) and (not exploredFri)} [my Friendship]
         ~ dialogueLabel = "cutscene_responder"
         1 month from now, the bakery next to work, will close ! 
         In more or less 2 months further, an other owner will come around and open a bakery again.

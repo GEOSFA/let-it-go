@@ -20,6 +20,8 @@ Do you still wish for this ?
     ->careerDetachTry1.what_do_you_wish_for
     
 = ask_anyways
+~ currentKnot = "career"
+~ dialogueLabel = "responder"
 Ask anyway ?
     * [Yes]
     ->careerCutscenes.try1_cutscene1
@@ -31,15 +33,16 @@ Ask anyway ?
 ~ dialogueLabel = "responder"
 What do you wish to do ?
     * [It's time to let this job go]
-    ~ stagGrowthVal = 1
+    ~ stagGrowthVal = 0.5
     ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "all"
     ~ careerActive = false
+    ~ allChainBrokenCar = true
     #CAMERA: SET UP: Career Init
     #ANIMATION: Career: All
     ->cutscenes
     * [I can't disappoint my family]
-    ~ stagGrowthVal = 1
+    ~ stagGrowthVal = 0.5
     ~ currentTimelinePoint -= stagGrowthVal
     ~ chain = "none"
     #ANIMATION: Career: None
@@ -54,6 +57,7 @@ Do you think it's time to let this job go ?
     ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "all"
     ~ careerActive = false
+    ~ allChainBrokenCar = true
     #CAMERA: SET UP: Career Init
     #ANIMATION: Career: All
     ->cutscenes

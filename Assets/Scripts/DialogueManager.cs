@@ -127,6 +127,7 @@ public class DialogueManager : MonoBehaviour
 
     private void ExitDialogueOrChoice()
     {
+        isFirstBuiltUI = false;
         // choices
         if (story.currentChoices.Count > 0)
         {
@@ -138,7 +139,6 @@ public class DialogueManager : MonoBehaviour
         {
             // exit 
             Debug.Log("Exiting Line Dialogue");
-            isFirstBuiltUI = false;
             if (gameReset)
             {
                 story.ResetState();
@@ -173,31 +173,29 @@ public class DialogueManager : MonoBehaviour
         {
             isFirstBuiltUI = true;
             float currentPoints = GameManager.Instance.GetCurrentTimelinePoint();
-            if (currentPoints == 1 || currentPoints == 2 || currentPoints == -1 || currentPoints == -2 || currentPoints == 0)
+            GameManager.Instance.GetFactorsActive().Clear();
+            // check factors status from ink: if deactivated we don't have to add them
+            if ((bool)story.variablesState["loveActive"])
             {
-                GameManager.Instance.GetFactorsActive().Clear();
-                // check factors status from ink: if deactivated we don't have to add them
-                if ((bool)story.variablesState["loveActive"])
-                {
-                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Love, true);
-                }
-                if ((bool)story.variablesState["familyActive"])
-                {
-                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Family, true);
-                }
-                if ((bool)story.variablesState["educationActive"])
-                {
-                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Education, true);
-                }
-                if ((bool)story.variablesState["careerActive"])
-                {
-                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Career, true);
-                }
-                if ((bool)story.variablesState["friendshipActive"])
-                {
-                    GameManager.Instance.GetFactorsActive().Add(LifeFactor.Friendship, true);
-                }
+                GameManager.Instance.GetFactorsActive().Add(LifeFactor.Love, true);
             }
+            if ((bool)story.variablesState["familyActive"])
+            {
+                GameManager.Instance.GetFactorsActive().Add(LifeFactor.Family, true);
+            }
+            if ((bool)story.variablesState["educationActive"])
+            {
+                GameManager.Instance.GetFactorsActive().Add(LifeFactor.Education, true);
+            }
+            if ((bool)story.variablesState["careerActive"])
+            {
+                GameManager.Instance.GetFactorsActive().Add(LifeFactor.Career, true);
+            }
+            if ((bool)story.variablesState["friendshipActive"])
+            {
+                GameManager.Instance.GetFactorsActive().Add(LifeFactor.Friendship, true);
+            }
+
             GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
             Debug.Log("~~~~~~~~~~~~~~ FIRST BUILD");
         }
