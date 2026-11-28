@@ -56,3 +56,19 @@ public enum StateType
     WHEEL,
     TIMELINE
 }
+
+
+public enum EMOTE
+{
+    Angry,
+    Confused,
+    Done,
+    Happy,
+    MusicNotes,
+    Proud,
+    Sad,
+    SecondChance,
+    Tumbleweeds,
+    Wise,
+    Clear
+}
