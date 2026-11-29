@@ -23,7 +23,7 @@
 = custom_choices
 ~ dialogueLabel = "cutscene_speaker"
 ~ cutscene_speaker = "Self"
-#ELEMENT: EMOTE: Clear
+#ELEMENT: EMOTE: Thinking
 #ELEMENT: CHARACTER: Self
 I want to know about...
     * {(((not careerActive) and allChainBrokenCar) or atLeastOneChainBrokeCar) and (not exploredCar)} [my Career]
@@ -135,15 +135,16 @@ You are holding each other back ... you should let them go
 ~ dialogueLabel = "cutscene_speaker"
 ~ cutscene_speaker = "Self"
 #ELEMENT: CHARACTER: Self
-#ELEMENT: EMOTE: Clear
+#ELEMENT: EMOTE: HoldingOn
 They are going to help me go further !
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "Teen Self"
 #ELEMENT: CHARACTER: Voice
-#ELEMENT: EMOTE: Clear
+#ELEMENT: EMOTE: Zombie
 How far can you go this heavy ? Because honestly I am bored ! I keep seeing the same scary movie again and again. They are more like zombies at this point...
 ~ dialogueLabel = "cutscene_speaker"
 ~ cutscene_speaker = "Self"
+#ELEMENT: EMOTE: Clear
 ...
 ->wheelOfLife
 = scene2
@@ -267,8 +268,8 @@ I met the old timer, they say it's possible ! This is your second chance, don't 
 #UI: ACTIVE: CutsceneDialogue
 #CAMERA: SET UP: Cutscene Init
 #ELEMENT: EMOTE: Angry
-#ELEMENT: ELEMENT: Armchair: right
-#ELEMENT: ELEMENT: PC: left
+#ELEMENT: ELEMENT: Clear: left
+#ELEMENT: ELEMENT: Clear: right
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "Uncle Larry"
 What are they thinking ? What do they need the days off for ? I already gave them the weekends... Are they looking for another job ?

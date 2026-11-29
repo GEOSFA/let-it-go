@@ -33,7 +33,7 @@ Ask anyway ?
 ~ dialogueLabel = "responder"
 What do you wish to do ?
     * [It's time to let this job go]
-    ~ stagGrowthVal = 0.5
+    ~ stagGrowthVal = 1
     ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "all"
     ~ careerActive = false
@@ -42,7 +42,7 @@ What do you wish to do ?
     #ANIMATION: Career: All
     ->cutscenes
     * [I can't disappoint my family]
-    ~ stagGrowthVal = 2
+    ~ stagGrowthVal = 1
     ~ currentTimelinePoint -= stagGrowthVal
     ~ chain = "none"
     #ANIMATION: Career: None

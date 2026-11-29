@@ -77,6 +77,9 @@ public enum EmoteType
     SecondChance,
     Tumbleweeds,
     Wise,
+    Thinking,
+    HoldingOn,
+    Zombie,
     Clear
 }
 
