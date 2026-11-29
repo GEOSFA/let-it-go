@@ -4,6 +4,7 @@
 #STATE: TIMELINE: currentTimelinePoint
 #ELEMENT: ELEMENT: Clear: left
 #ELEMENT: ELEMENT: Clear: right
+#ELEMENT: CHARACTER: Voice
 {currentTimelinePoint == 1 || currentTimelinePoint == 2 || currentTimelinePoint == -1 || currentTimelinePoint == -2:
     {currentTimelinePoint > 0: ->futureVisit}
     {currentTimelinePoint < 0: ->pastVisit}
@@ -28,19 +29,17 @@
 I want to know about...
     * {(((not careerActive) and allChainBrokenCar) or atLeastOneChainBrokeCar) and (not exploredCar)} [my Career]
         ~ dialogueLabel = "cutscene_responder"
-        #ELEMENT: CHARACTER: Voice
         #ELEMENT: EMOTE: Wise
-         When you finally admitted that this job costed you more than it offered, you started handling things much differently. Uncle Larry was in his own world anyways... so you found sometime here and there to start developing other skills.
+        When you finally admitted that this job costed you more than it offered, you started handling things much differently. Uncle Larry was in his own world anyways... so you found sometime here and there to start developing other skills.
          {not careerActive: Quiting eventually became inevitable.}
          {not careerActive: With the few savings you had, you actually took advantage every minute you had, built your CV and started applying.}
          {not careerActive: It wasn't all roses, and the home situation didn't help, but eventually you grew strong ! I am still suprised of the creative ways you handled yourself in interviews with this CV. }
          Finally, you found something else. But more importantly you were more than ever ready to face whatever would come your way.
          ~ exploredCar = true
-    {currentTimelinePoint == 2: ->gameGrowth}
-    {currentTimelinePoint != 2: ->wheelOfLife}
+        {currentTimelinePoint == 2: ->gameGrowth}
+        {currentTimelinePoint != 2: ->wheelOfLife}
     * {(((not familyActive) and allChainBrokenFam) or atLeastOneChainBrokeFam) and (not exploredFam)} [my Family]
         ~ dialogueLabel = "cutscene_responder"
-        #ELEMENT: CHARACTER: Voice
         #ELEMENT: EMOTE: Wise
         Among other things, I know that the living situation in your mind was "saving some expenses", but sooner or later you realized that the environment didn't leave you any energy to do anything else. 
         You are leaving soon, to be honest...
@@ -50,11 +49,10 @@ I want to know about...
         Friends are now your Family ! And they are they best one you could ask for.
         Silence still sometimes gets you, but are getting used to it slowly !
         ~ exploredFam = true
-    {currentTimelinePoint == 2: ->gameGrowth}
-    {currentTimelinePoint != 2: ->wheelOfLife}
+        {currentTimelinePoint == 2: ->gameGrowth}
+        {currentTimelinePoint != 2: ->wheelOfLife}
     * {(((not educationActive) and allChainBrokenEdu) or atLeastOneChainBrokeEdu) and (not exploredEdu)} [my Education]
         ~ dialogueLabel = "cutscene_responder"
-        #ELEMENT: CHARACTER: Voice
         #ELEMENT: EMOTE: Wise
         You already know it, but you do most of the work alone anyways... You don't need a title or a degree, a grade and a number to tell you when you are doing a good job.
         While working on your new skills, you came across people with different backgrounds and eventually you understood that there is no right way to reach your success.
@@ -64,7 +62,6 @@ I want to know about...
         {currentTimelinePoint != 2: ->wheelOfLife}
         * {(((not loveActive) and allChainBrokenLov) or atLeastOneChainBrokeLov) and (not exploredLov)} [my Love]
         ~ dialogueLabel = "cutscene_responder"
-        #ELEMENT: CHARACTER: Voice
         #ELEMENT: EMOTE: Wise
         To be fair, you no longer care about these stuff ! 
         Haha !
@@ -78,7 +75,6 @@ I want to know about...
         {currentTimelinePoint != 2: ->wheelOfLife}
         * {(((not friendshipActive) and allChainBrokenFri) or atLeastOneChainBrokeFri) and (not exploredFri)} [my Friendship]
         ~ dialogueLabel = "cutscene_responder"
-        #ELEMENT: CHARACTER: Voice
         #ELEMENT: EMOTE: Wise
         1 month from now, the bakery next to work, will close ! 
         In more or less 2 months further, an other owner will come around and open a bakery again.
@@ -91,18 +87,18 @@ I want to know about...
         ~ exploredFri = true
         {currentTimelinePoint == 2: ->gameGrowth}
         {currentTimelinePoint != 2: ->wheelOfLife}
-->wheelOfLife
+
 = scene1
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "40s Self"
-#ELEMENT: CHARACTER: Voice
+#ELEMENT: CHARACTER: Self40s
 #ELEMENT: EMOTE: Proud
 Slowly letting go of the heaviness I see. There are still a lot to be done, but why don't I entertain that curiosity of yours about the future ?
 ->custom_choices
 = scene2
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "60s Self"
-#ELEMENT: CHARACTER: Voice
+#ELEMENT: CHARACTER: Self60s
 #ELEMENT: EMOTE: Clear
 ...
 ~ dialogueLabel = "cutscene_speaker"
@@ -112,7 +108,7 @@ Slowly letting go of the heaviness I see. There are still a lot to be done, but 
 You broken or something ?
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "60s Self"
-#ELEMENT: CHARACTER: Voice
+#ELEMENT: CHARACTER: Self60s
 #ELEMENT: EMOTE: Clear
 You are judging... judge all you want ! I know you do ! I know everything that has already happened ! So, why don't you tell me what you wish to know ?
 ->custom_choices
@@ -129,7 +125,7 @@ You are judging... judge all you want ! I know you do ! I know everything that h
 = scene1
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "Teen Self"
-#ELEMENT: CHARACTER: Voice
+#ELEMENT: CHARACTER: TeenSelf
 #ELEMENT: EMOTE: Sad
 You are holding each other back ... you should let them go
 ~ dialogueLabel = "cutscene_speaker"
@@ -139,7 +135,7 @@ You are holding each other back ... you should let them go
 They are going to help me go further !
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "Teen Self"
-#ELEMENT: CHARACTER: Voice
+#ELEMENT: CHARACTER: TeenSelf
 #ELEMENT: EMOTE: Zombie
 How far can you go this heavy ? Because honestly I am bored ! I keep seeing the same scary movie again and again. They are more like zombies at this point...
 ~ dialogueLabel = "cutscene_speaker"
@@ -150,7 +146,7 @@ How far can you go this heavy ? Because honestly I am bored ! I keep seeing the 
 = scene2
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "Kid Self"
-#ELEMENT: CHARACTER: Voice
+#ELEMENT: CHARACTER: KidSelf
 #ELEMENT: EMOTE: Happy
 I am free ! Yeeeah !
 ~ dialogueLabel = "cutscene_speaker"
@@ -160,7 +156,7 @@ I am free ! Yeeeah !
 A child ?!
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "Kid Self"
-#ELEMENT: CHARACTER: Voice
+#ELEMENT: CHARACTER: KidSelf
 #ELEMENT: EMOTE: Happy
 How jealous are you ?
 ~ dialogueLabel = "cutscene_speaker"
@@ -170,7 +166,7 @@ How jealous are you ?
 ...
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "Kid Self"
-#ELEMENT: CHARACTER: Voice
+#ELEMENT: CHARACTER: KidSelf
 #ELEMENT: EMOTE: Clear
 Are you going to let any of these things down and come run with me ?
 ~ dialogueLabel = "cutscene_speaker"
@@ -180,7 +176,7 @@ Are you going to let any of these things down and come run with me ?
 It doesn't exactly work like that in real life...
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "Kid Self"
-#ELEMENT: CHARACTER: Voice
+#ELEMENT: CHARACTER: KidSelf
 #ELEMENT: EMOTE: SecondChance
 I met the old timer, they say it's possible ! This is your second chance, don't throw it away !
 ~ currentTimelinePoint = 0
@@ -264,7 +260,7 @@ I met the old timer, they say it's possible ! This is your second chance, don't 
 ~ currentKnot = "careerCutscenes"
 #SCENE: LOAD: CutScene
 #ELEMENT: EMOTE: Clear
-#ELEMENT: CHARACTER: Voice
+#ELEMENT: CHARACTER: UncleLarry
 #UI: ACTIVE: CutsceneDialogue
 #CAMERA: SET UP: Cutscene Init
 #ELEMENT: EMOTE: Angry

@@ -42,7 +42,7 @@ What do you wish to do ?
     #ANIMATION: Career: All
     ->cutscenes
     * [I can't disappoint my family]
-    ~ stagGrowthVal = 1
+    ~ stagGrowthVal = 2
     ~ currentTimelinePoint -= stagGrowthVal
     ~ chain = "none"
     #ANIMATION: Career: None

@@ -7,7 +7,14 @@
 = detach_family_try_1
 {responder == "Familiar Voice":{familiarTxt}<>}This is the family node 1
 + [BACK TO WHEEL]
-->wheelOfLife
+ ~ stagGrowthVal = 1
+    ~ currentTimelinePoint += stagGrowthVal
+    ~ chain = "all"
+    ~ familyActive = false
+    ~ allChainBrokenFam = true
+    #CAMERA: SET UP: Career Init
+    #ANIMATION: Career: All
+    ->cutscenes
 = detach_family_try_2
 {responder == "Familiar Voice":{familiarTxt}<>}This is the family node 2
 + [BACK TO WHEEL]

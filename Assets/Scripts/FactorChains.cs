@@ -27,21 +27,21 @@ public class FactorChains : MonoBehaviour
         if (chain == ChainType.All)
         {
             // break all chains
-            Destroy(neckChain.gameObject);
-            Destroy(armChain.gameObject);
-            Destroy(angleChain.gameObject);
+            if (neckChain != null) Destroy(neckChain.gameObject);
+            if (armChain != null) Destroy(armChain.gameObject);
+            if (angleChain != null) Destroy(angleChain.gameObject);
         }
         else if (chain == ChainType.Angle)
         {
-            Destroy(angleChain.gameObject);
+            if (angleChain != null) Destroy(angleChain.gameObject);
         }
         else if (chain == ChainType.Arm)
         {
-            Destroy(angleChain.gameObject);
+            if (armChain != null) Destroy(armChain.gameObject);
         }
         else if (chain == ChainType.Neck)
         {
-            Destroy(neckChain.gameObject);
+            if (neckChain != null) Destroy(neckChain.gameObject);
         }
         else
         {
