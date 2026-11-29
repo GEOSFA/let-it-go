@@ -34,7 +34,8 @@ I want to know about...
          {not careerActive: It wasn't all roses, and the home situation didn't help, but eventually you grew strong ! I am still suprised of the creative ways you handled yourself in interviews with this CV. }
          Finally, you found something else. But more importantly you were more than ever ready to face whatever would come your way.
          ~ exploredCar = true
-    ->wheelOfLife
+    {currentTimelinePoint == 2: ->gameGrowth}
+    {currentTimelinePoint != 2: ->wheelOfLife}
     * {(((not familyActive) and allChainBrokenFam) or atLeastOneChainBrokeFam) and (not exploredFam)} [my Family]
         ~ dialogueLabel = "cutscene_responder"
         #ELEMENT: CHARACTER: Voice
@@ -47,7 +48,8 @@ I want to know about...
         Friends are now your Family ! And they are they best one you could ask for.
         Silence still sometimes gets you, but are getting used to it slowly !
         ~ exploredFam = true
-    ->wheelOfLife
+    {currentTimelinePoint == 2: ->gameGrowth}
+    {currentTimelinePoint != 2: ->wheelOfLife}
     * {(((not educationActive) and allChainBrokenEdu) or atLeastOneChainBrokeEdu) and (not exploredEdu)} [my Education]
         ~ dialogueLabel = "cutscene_responder"
         #ELEMENT: CHARACTER: Voice
@@ -56,7 +58,8 @@ I want to know about...
         While working on your new skills, you came across people with different backgrounds and eventually you understood that there is no right way to reach your success.
         Courses, youtube videos, some debates among friends, online communities and a background in a challenging field was all you required to realize that it's more about what interests you and in which environment, that really matters to you, you wish to be.
         ~ exploredEdu = true
-        ->wheelOfLife
+        {currentTimelinePoint == 2: ->gameGrowth}
+        {currentTimelinePoint != 2: ->wheelOfLife}
         * {(((not loveActive) and allChainBrokenLov) or atLeastOneChainBrokeLov) and (not exploredLov)} [my Love]
         ~ dialogueLabel = "cutscene_responder"
         #ELEMENT: CHARACTER: Voice
@@ -69,7 +72,8 @@ I want to know about...
         You got the point, I thik. Whatever comes, whenever it comes, it's no longer anxiety that you have to say and do the right thing, but it's also not an indifference to cover loneliness.
         Upon opportunities that arise, you actually have the skills to pause and decide what you want to do with it.
         ~ exploredLov = true
-        ->wheelOfLife
+        {currentTimelinePoint == 2: ->gameGrowth}
+        {currentTimelinePoint != 2: ->wheelOfLife}
         * {(((not friendshipActive) and allChainBrokenFri) or atLeastOneChainBrokeFri) and (not exploredFri)} [my Friendship]
         ~ dialogueLabel = "cutscene_responder"
         #ELEMENT: CHARACTER: Voice
@@ -83,7 +87,8 @@ I want to know about...
         The baker girl will be your first friend, while you transition in other factors of your life.
         Rather intresting are the bakers !
         ~ exploredFri = true
-        ->wheelOfLife
+        {currentTimelinePoint == 2: ->gameGrowth}
+        {currentTimelinePoint != 2: ->wheelOfLife}
 ->wheelOfLife
 = scene1
 ~ dialogueLabel = "cutscene_responder"

@@ -149,6 +149,13 @@ public class DialogueManager : MonoBehaviour
 
             if (currentknotName == "gameStagnant")
             {
+                GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
+                gameReset = true;
+                return;
+            }
+            if (currentknotName == "gameGrowth")
+            {
+                GameManager.Instance.GetDialogueEvents().DialogueTxt(currentknotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
                 gameReset = true;
                 return;
             }
@@ -245,6 +252,10 @@ public class DialogueManager : MonoBehaviour
             {
                 Graphics2DManager.Instance.LoadElement(code[2], dialogueLabel);
             }
+        }
+        else if (code[0] == "GAME")
+        {
+            Graphics3DManager.Instance.BreakAllChains();
         }
     }
 

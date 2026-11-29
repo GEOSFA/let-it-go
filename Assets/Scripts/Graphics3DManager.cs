@@ -1,11 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
-using System;
-
 public class Graphics3DManager : MonoBehaviour
 {
     public static Graphics3DManager Instance; // singleton design pattern: one instance + global access point to it
     [SerializeField] List<FactorChains> factorChains;
+    [SerializeField] List<Transform> bonds;
 
     //------------------------------ GETTERS / SETTERS ------------------------------
 
@@ -40,15 +39,16 @@ public class Graphics3DManager : MonoBehaviour
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void BreakAllChains()
     {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
+        // search and break the right chain
+        foreach (FactorChains factorChain in factorChains)
+        {
+            factorChain.BreakAllChains();
+        }
+        foreach (Transform bond in bonds)
+        {
+            Destroy(bond.gameObject);
+        }
     }
 }

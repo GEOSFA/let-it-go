@@ -90,6 +90,14 @@ public class UIManager : MonoBehaviour
             ActivateWheelOfLife(false);
             ActivateBackgroundDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
         }
+        else if (knotName == "gameGrowth")
+        {
+            ActivateCutsceneDialogue(false);
+            ActivateMainDialogue(false);
+            timeline.gameObject.SetActive(false);
+            ActivateWheelOfLife(false);
+            ActivateBackgroundDialogue(false);
+        }
         else if (knotName.Contains("Visit") || knotName == "careerCutscenes")
         {
             ActivateBackgroundDialogue(false);

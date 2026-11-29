@@ -37,3 +37,10 @@ What was I thinking before I close my eyes ?
 {not familyActive && not loveActive && not educationActive && not careerActive && not friendshipActive: Stuck in a limbo.<>}
 Seems like you need a reset, let's try one more time from the top.
 -> DONE
+
+=== gameGrowth ===
+~ currentKnot = "gameGrowth"
+#SCENE: LOAD: GrowthScene
+#CAMERA: SET UP: Cutscene Init
+#GAME: GROWTH
+->DONE

@@ -54,4 +54,23 @@ public class FactorChains : MonoBehaviour
         // Inform the dialogue Manager that it can continue
         DialogueManager.Instance.AfterChains();
     }
+
+    public void BreakAllChains()
+    {
+        StartCoroutine(BreakAllChainsRoutine());
+    }
+
+    public IEnumerator BreakAllChainsRoutine()
+    {
+        // break all chains
+        if (neckChain != null) Destroy(neckChain.gameObject);
+        if (armChain != null) Destroy(armChain.gameObject);
+        if (angleChain != null) Destroy(angleChain.gameObject);
+
+        // wait for the break animation to play out
+        yield return new WaitForSeconds(waitAfterBreak);
+
+        // Inform the dialogue Manager that it can continue
+        DialogueManager.Instance.AfterChains();
+    }
 }
