@@ -1,7 +1,7 @@
 
-using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class TimelineUI : MonoBehaviour
@@ -19,32 +19,35 @@ public class TimelineUI : MonoBehaviour
     {
         // find which targetPosition references the currentTimelinePoint
         Transform targetPosition = FloatPointToTimelineObj(currentTimelinePoint);
-        while (Vector3.Distance(self.GetComponent<RectTransform>().anchoredPosition, targetPosition.GetComponent<RectTransform>().anchoredPosition) > 0.05f)
+        if (targetPosition != null)
         {
-            self.GetComponent<RectTransform>().anchoredPosition = Vector3.Lerp(self.GetComponent<RectTransform>().anchoredPosition, targetPosition.GetComponent<RectTransform>().anchoredPosition, Time.deltaTime * movementForce);
-            yield return null;
+            while (Vector3.Distance(self.GetComponent<RectTransform>().anchoredPosition, targetPosition.GetComponent<RectTransform>().anchoredPosition) > 0.05f)
+            {
+                self.GetComponent<RectTransform>().anchoredPosition = Vector3.Lerp(self.GetComponent<RectTransform>().anchoredPosition, targetPosition.GetComponent<RectTransform>().anchoredPosition, Time.deltaTime * movementForce);
+                yield return null;
+            }
+
+            self.GetComponent<RectTransform>().anchoredPosition = targetPosition.GetComponent<RectTransform>().anchoredPosition;
+
         }
-
-        self.GetComponent<RectTransform>().anchoredPosition = targetPosition.GetComponent<RectTransform>().anchoredPosition;
-
         // wait for player to move to its point
         yield return new WaitForSeconds(waitForPlayerInPoint);
 
         if (currentTimelinePoint == 1)
         {
-            Destroy(futureVisits[0].gameObject);
+            if (futureVisits[0] != null) Destroy(futureVisits[0].gameObject);
         }
         else if (currentTimelinePoint == 2)
         {
-            Destroy(futureVisits[1].gameObject);
+            if (futureVisits[1] != null) Destroy(futureVisits[1].gameObject);
         }
         else if (currentTimelinePoint == -1)
         {
-            Destroy(pastVisits[0].gameObject);
+            if (pastVisits[0] != null) Destroy(pastVisits[0].gameObject);
         }
         else if (currentTimelinePoint == -2)
         {
-            Destroy(pastVisits[1].gameObject);
+            if (pastVisits[1] != null) Destroy(pastVisits[1].gameObject);
         }
 
         DialogueManager.Instance.AfterPlayerInPlaceTimeline();
@@ -59,7 +62,14 @@ public class TimelineUI : MonoBehaviour
             // i = 2 * number -1
             int i = Mathf.RoundToInt(2 * pointValue - 1);
             Debug.Log("i:     " + i);
-            return positivePoints[i];
+            if (i < positivePoints.Count)
+            {
+                return positivePoints[i];
+            }
+            else
+            {
+                return null;
+            }
         }
         else if (pointValue < 0)
         {
@@ -68,7 +78,14 @@ public class TimelineUI : MonoBehaviour
             // same as above but we don't need the negative indication, so we'll use absolute value
             int i = Mathf.RoundToInt(2 * Mathf.Abs(pointValue) - 1);
             Debug.Log("i:     " + i);
-            return negativePoints[i];
+            if (i < positivePoints.Count)
+            {
+                return negativePoints[i];
+            }
+            else
+            {
+                return null;
+            }
         }
         else
         {

@@ -6,7 +6,7 @@
     {currentTimelinePoint > 0: ->futureVisit}
     {currentTimelinePoint < 0: ->pastVisit}
 }
-{currentTimelinePoint < -4: ->gameStagnant}
+{currentTimelinePoint < -2: ->gameStagnant}
 -> wheelOfLife
 
 === futureVisit ===
