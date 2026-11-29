@@ -74,12 +74,10 @@ public class Graphics2DManager : MonoBehaviour
             if (isSpeaker || isCutSpeaker)
             {
                 characterLeft.sprite = imageToLoad;
-                characterLeft.gameObject.SetActive(true);
             }
             else if (isResponder || isCutResponder)
             {
                 characterRight.sprite = imageToLoad;
-                characterRight.gameObject.SetActive(true);
             }
         }
     }

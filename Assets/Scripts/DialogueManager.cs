@@ -232,7 +232,7 @@ public class DialogueManager : MonoBehaviour
         }
         else if (code[0] == TagType.ELEMENT.ToString())
         {
-            if (code[1] == ElementType.CHARACTER2D.ToString())
+            if (code[1] == ElementType.CHARACTER.ToString())
             {
                 Graphics2DManager.Instance.LoadCharacter(code[2], dialogueLabel);
             }
@@ -241,7 +241,7 @@ public class DialogueManager : MonoBehaviour
                 Debug.Log("++++++++++++++++++ emote");
                 Graphics2DManager.Instance.LoadEmote(code[2], dialogueLabel);
             }
-            if (code[1] == ElementType.ELEMENT2D.ToString())
+            if (code[1] == ElementType.ELEMENT.ToString())
             {
                 Graphics2DManager.Instance.LoadElement(code[2], dialogueLabel);
             }

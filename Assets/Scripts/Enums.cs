@@ -61,8 +61,8 @@ public enum StateType
 public enum ElementType
 {
     EMOTE,
-    CHARACTER2D,
-    ELEMENT2D
+    CHARACTER,
+    ELEMENT
 }
 
 public enum EmoteType
@@ -83,7 +83,7 @@ public enum EmoteType
 public enum Character2DType
 {
     Self,
-    InnerVoice,
+    Voice,
     KidSelf,
     TeenSelf,
     Self40s,

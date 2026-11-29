@@ -16,6 +16,7 @@ Where am I ?
 === introUnknownVoice ===
 ~ currentKnot = "introUnknownVoice"
 ~ dialogueLabel = "responder"
+#ELEMENT: CHARACTER: Voice
 #UI: ACTIVE: CutsceneDialogue
 Somewhere between dream and reality, welcome to the Realm.
 You fell asleep on your desk ... again
