@@ -92,6 +92,7 @@ public enum Character2DType
     Self40s,
     Self60s,
     UncleLarry,
+    Barbara,
     Mother,
     TopClassGuy,
     Nancy
@@ -111,5 +112,7 @@ public enum Element2DType
     Sunflower,
     Rose,
     Passiflora,
+    Work,
+    Groceries,
     Clear
 }

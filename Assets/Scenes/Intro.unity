@@ -6317,6 +6317,10 @@ MonoBehaviour:
     imageSprite: {fileID: 21300000, guid: 2ec4a8a9014b1c94485e1a75fdf1b93d, type: 3}
   - type: 2
     imageSprite: {fileID: 21300000, guid: 73c57ce01ba78ff4ea51aee3e2c5869f, type: 3}
+  - type: 12
+    imageSprite: {fileID: 21300000, guid: a0ad9f9947b441a4e96e36bdadfe152b, type: 3}
+  - type: 13
+    imageSprite: {fileID: 21300000, guid: 064bb9b70716aeb48814f18ba6776855, type: 3}
   characters:
   - type: 0
     imageSprite: {fileID: 21300000, guid: 3860fdcd9a296964d87238c737841826, type: 3}
@@ -6332,6 +6336,8 @@ MonoBehaviour:
     imageSprite: {fileID: 21300000, guid: 2039547b418530541881b28b093699d1, type: 3}
   - type: 5
     imageSprite: {fileID: 21300000, guid: 3ed0d6162e82aed4d955694cb8cc088f, type: 3}
+  - type: 7
+    imageSprite: {fileID: 21300000, guid: d84d3784a3b3c1a488c4b90c86c122d8, type: 3}
 --- !u!1 &1952132456
 GameObject:
   m_ObjectHideFlags: 0

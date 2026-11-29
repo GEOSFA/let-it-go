@@ -272,3 +272,120 @@ What are they thinking ? What do they need the days off for ? I already gave the
 #SCENE: LOAD: MainScene
 #CAMERA: SET UP: Player Init
 -> careerDetachTry1.break_all_chains_vs_attached
+
+= try2_cutscene1
+~ currentKnot = "careerCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Clear: PC
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+I did some reasearch, and it seems like most companies nowadays are getting CRMs.
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+#ELEMENT: CHARACTER: UncleLarry
+#ELEMENT: EMOTE: Confused
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: PC: right
+What do we need the CRM for ?
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Wise
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+It's a Customer Relationship Management System. As our clients grow, I think it'll be safer to have a system instead of an EXCEL...
+That accident with the passwords was no joke either... we should take this seriously.
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+#ELEMENT: CHARACTER: UncleLarry
+#ELEMENT: EMOTE: Happy
+Nonsense ! We know our clients by their first name ! It's company's main slogan !
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> careerDetachTry1.break_all_chains_vs_attached
+= try2_cutscene2 
+~ currentKnot = "careerCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Clear
+#ELEMENT: ELEMENT: Clear: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+Finally a new employee ! Someone I don't know!
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+#ELEMENT: CHARACTER: UncleLarry
+#ELEMENT: EMOTE: Clear
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: Clear: right
+This is Barbara. You haven't met her yet. She is your 4th cousin, from your mother's side.
+Your aunt's Lisa's daughter ! She'll be working with us from now on.
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Clear
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+Hi Barbara, nice to meet you ! Which department are you going to work on ?
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Barbara"
+#ELEMENT: CHARACTER: Barbara
+#ELEMENT: EMOTE: Confused
+Hi.. whichever department you assign me to...
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+#ELEMENT: CHARACTER: UncleLarry
+#ELEMENT: EMOTE: Clear
+She doesn't know much, but you can teach her !
+#ELEMENT: EMOTE: Happy
+Smile ! You've been asking for help for months !
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> careerDetachTry1.break_all_chains_vs_attached
+= try2_cutscene3 
+~ currentKnot = "careerCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Clear: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+Uncle Larry, tomorrow I'll come a bit late at work
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+#ELEMENT: CHARACTER: UncleLarry
+#ELEMENT: EMOTE: Angry
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: Clear: right
+And why I may ask ? The tasks won't be processed on their own ...
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Clear
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: Groceries: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+Well, I've been meaning to get some groceries... I am staying so late every day.
+I haven't managed to do any groceries all week...
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+#ELEMENT: CHARACTER: UncleLarry
+#ELEMENT: EMOTE: Clear
+No, your mother does the groceries... ! I need you early actually tomorrow !
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Sad
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+Mother actually has been postpoining it all week...
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> careerDetachTry1.break_all_chains_vs_attached
