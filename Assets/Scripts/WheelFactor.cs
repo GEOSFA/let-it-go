@@ -7,6 +7,11 @@ public class WheelFactor : MonoBehaviour
     [SerializeField] private LifeFactor lifeFactor;
     [SerializeField] private Color32 color;
     [SerializeField] private Color32 onHoverColor;
+    [SerializeField] private Sprite careerIconSprite;
+    [SerializeField] private Sprite loveIconSprite;
+    [SerializeField] private Sprite educationIconSprite;
+    [SerializeField] private Sprite familyIconSprite;
+    [SerializeField] private Sprite friendshipIconSprite;
     private bool active = true;
 
     public void SetActive(bool active)
@@ -39,17 +44,22 @@ public class WheelFactor : MonoBehaviour
         {
             case LifeFactor.Family:
                 color = new Color32(210, 188, 80, 255);
+                gameObject.GetComponent<Image>().sprite = familyIconSprite;
                 break;
             case LifeFactor.Career:
                 color = new Color32(207, 138, 63, 255);
+                gameObject.GetComponent<Image>().sprite = careerIconSprite;
                 break;
             case LifeFactor.Education:
+                gameObject.GetComponent<Image>().sprite = educationIconSprite;
                 color = new Color32(86, 164, 90, 255);
                 break;
             case LifeFactor.Love:
+                gameObject.GetComponent<Image>().sprite = loveIconSprite;
                 color = new Color32(214, 155, 174, 255);
                 break;
             case LifeFactor.Friendship:
+                gameObject.GetComponent<Image>().sprite = friendshipIconSprite;
                 color = new Color32(139, 177, 221, 255);
                 break;
         }
