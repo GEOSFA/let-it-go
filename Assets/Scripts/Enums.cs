@@ -99,11 +99,14 @@ public enum Element2DType
     Armchair,
     Window,
     PC,
-    OfficeChair,
+    Desk,
     KitchenTable,
     DateSign,
-    Cactus,
     FlowerGive,
-    FloawersGive,
+    Cactus,
+    Lily,
+    Sunflower,
+    Rose,
+    Passiflora,
     Clear
 }

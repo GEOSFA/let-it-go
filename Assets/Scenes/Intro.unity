@@ -3517,7 +3517,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &961264097
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3550,7 +3550,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.374505, g: 0.36169454, b: 0.6037736, a: 1}
+  m_Color: {r: 0.37254903, g: 0.36078432, b: 0.6039216, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4588,7 +4588,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1468009084
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6304,7 +6304,13 @@ MonoBehaviour:
     imageSprite: {fileID: 21300000, guid: 8ce6a8b548a4a3f44875b9228c2f2cdc, type: 3}
   - type: 9
     imageSprite: {fileID: 21300000, guid: 3cb464182b43085459780994d888de43, type: 3}
-  elements: []
+  elements:
+  - type: 0
+    imageSprite: {fileID: 21300000, guid: 6c9e8746da7bd524c9695ddf900306cf, type: 3}
+  - type: 3
+    imageSprite: {fileID: 21300000, guid: 2ec4a8a9014b1c94485e1a75fdf1b93d, type: 3}
+  - type: 2
+    imageSprite: {fileID: 21300000, guid: 73c57ce01ba78ff4ea51aee3e2c5869f, type: 3}
   characters:
   - type: 0
     imageSprite: {fileID: 21300000, guid: 3860fdcd9a296964d87238c737841826, type: 3}
@@ -6974,7 +6980,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2133969996
 RectTransform:
   m_ObjectHideFlags: 0

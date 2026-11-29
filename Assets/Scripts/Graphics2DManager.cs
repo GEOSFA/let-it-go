@@ -82,14 +82,10 @@ public class Graphics2DManager : MonoBehaviour
         }
     }
 
-    public void LoadElement(string element, DialogueLabel dialogueLabel)
+    public void LoadElement(string element, string where)
     {
         if (element != Element2DType.Clear.ToString())
         {
-            bool isSpeaker = dialogueLabel == DialogueLabel.Speaker;
-            bool isResponder = dialogueLabel == DialogueLabel.Responder;
-            bool isCutSpeaker = dialogueLabel == DialogueLabel.CutSpeaker;
-            bool isCutResponder = dialogueLabel == DialogueLabel.CutResponder;
             Sprite imageToLoad = null;
             foreach (Element2D element2D in elements)
             {
@@ -101,12 +97,12 @@ public class Graphics2DManager : MonoBehaviour
             }
             if (imageToLoad != null) // only if you find the image
             {
-                if (isSpeaker || isCutSpeaker)
+                if (where == "left")
                 {
                     elementLeft.sprite = imageToLoad;
                     elementLeft.gameObject.SetActive(true);
                 }
-                else if (isResponder || isCutResponder)
+                else if (where == "right")
                 {
                     elementRight.sprite = imageToLoad;
                     elementRight.gameObject.SetActive(true);
@@ -115,22 +111,17 @@ public class Graphics2DManager : MonoBehaviour
         }
         else
         {
-            HideElement(dialogueLabel);
+            HideElement(where);
         }
     }
 
-    private void HideElement(DialogueLabel dialogueLabel)
+    private void HideElement(string where)
     {
-        bool isSpeaker = dialogueLabel == DialogueLabel.Speaker;
-        bool isResponder = dialogueLabel == DialogueLabel.Responder;
-        bool isCutSpeaker = dialogueLabel == DialogueLabel.CutSpeaker;
-        bool isCutResponder = dialogueLabel == DialogueLabel.CutResponder;
-
-        if (isSpeaker || isCutSpeaker)
+        if (where == "left")
         {
             elementLeft.gameObject.SetActive(false);
         }
-        else if (isResponder || isCutResponder)
+        else
         {
             elementRight.gameObject.SetActive(false);
         }

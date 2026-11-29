@@ -250,7 +250,7 @@ public class DialogueManager : MonoBehaviour
             }
             if (code[1] == ElementType.ELEMENT.ToString())
             {
-                Graphics2DManager.Instance.LoadElement(code[2], dialogueLabel);
+                Graphics2DManager.Instance.LoadElement(code[2], code[3]);
             }
         }
         else if (code[0] == "GAME")

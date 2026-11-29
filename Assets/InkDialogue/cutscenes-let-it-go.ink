@@ -2,6 +2,8 @@
 ~ currentKnot = "cutscenes"
 #UI: ACTIVE: Timeline
 #STATE: TIMELINE: currentTimelinePoint
+#ELEMENT: ELEMENT: Clear: left
+#ELEMENT: ELEMENT: Clear: right
 {currentTimelinePoint == 1 || currentTimelinePoint == 2 || currentTimelinePoint == -1 || currentTimelinePoint == -2:
     {currentTimelinePoint > 0: ->futureVisit}
     {currentTimelinePoint < 0: ->pastVisit}
@@ -265,6 +267,8 @@ I met the old timer, they say it's possible ! This is your second chance, don't 
 #UI: ACTIVE: CutsceneDialogue
 #CAMERA: SET UP: Cutscene Init
 #ELEMENT: EMOTE: Angry
+#ELEMENT: ELEMENT: Armchair: right
+#ELEMENT: ELEMENT: PC: left
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "Uncle Larry"
 What are they thinking ? What do they need the days off for ? I already gave them the weekends... Are they looking for another job ?
