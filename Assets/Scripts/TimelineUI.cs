@@ -27,8 +27,25 @@ public class TimelineUI : MonoBehaviour
 
         self.GetComponent<RectTransform>().anchoredPosition = targetPosition.GetComponent<RectTransform>().anchoredPosition;
 
-        // wait for camera to move to its point
+        // wait for player to move to its point
         yield return new WaitForSeconds(waitForPlayerInPoint);
+
+        if (currentTimelinePoint == 1)
+        {
+            Destroy(futureVisits[0].gameObject);
+        }
+        else if (currentTimelinePoint == 2)
+        {
+            Destroy(futureVisits[1].gameObject);
+        }
+        else if (currentTimelinePoint == -1)
+        {
+            Destroy(pastVisits[0].gameObject);
+        }
+        else if (currentTimelinePoint == -2)
+        {
+            Destroy(pastVisits[1].gameObject);
+        }
 
         DialogueManager.Instance.AfterPlayerInPlaceTimeline();
     }
