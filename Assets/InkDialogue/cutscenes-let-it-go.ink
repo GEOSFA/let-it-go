@@ -389,3 +389,43 @@ Mother actually has been postpoining it all week...
 #SCENE: LOAD: MainScene
 #CAMERA: SET UP: Player Init
 -> careerDetachTry1.break_all_chains_vs_attached
+
+= try3_cutscene1
+~ currentKnot = "careerCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: Work: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+I think we help each other
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+#ELEMENT: CHARACTER: UncleLarry
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: Work: right
+I think we help each other
+
+
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: Work: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+// what I think I give
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+#ELEMENT: CHARACTER: UncleLarry
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: Work: right
+// what he is actually avoiding
+
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> careerDetachTry1.break_all_chains_vs_attached
