@@ -347,7 +347,7 @@ She doesn't know much, but you can teach her !
 Smile ! You've been asking for help for months !
 #SCENE: LOAD: MainScene
 #CAMERA: SET UP: Player Init
--> careerDetachTry1.break_all_chains_vs_attached
+-> careerDetachTry2.what_is_wrong_with_barbara
 = try2_cutscene3 
 ~ currentKnot = "careerCutscenes"
 #SCENE: LOAD: CutScene
@@ -388,7 +388,7 @@ No, your mother does the groceries... ! I need you early actually tomorrow !
 Mother actually has been postpoining it all week...
 #SCENE: LOAD: MainScene
 #CAMERA: SET UP: Player Init
--> careerDetachTry1.break_all_chains_vs_attached
+-> careerDetachTry2.what_about_your_people
 
 = try3_cutscene1
 ~ currentKnot = "careerCutscenes"

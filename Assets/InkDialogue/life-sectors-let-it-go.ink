@@ -78,9 +78,13 @@
     ->careerDetachTry1.ask_anyways
 
 = detach_career_try_2
-{responder == "Familiar Voice":{familiarTxt}<>}This is the career node 2
-+ [BACK TO WHEEL]
-->wheelOfLife
+{responder == "Familiar Voice":{familiarTxt}<>}Your mind keeps returning to work... What's bothering you ? I thought we cleared things up and you made your decission.
+* [Something feels off with my choice]
+    ->careerDetachTry2.stuck_in_the_past
+* [You said I fell asleep on my desk again, I must be tired]
+    ->->careerDetachTry2.which_desk_do_you_think_it_is
+* [I was thinking what my future would look like somewhere else]
+    ->->careerDetachTry2.and_
 = detach_career_try_3
 {responder == "Familiar Voice":{familiarTxt}<>}This is the career node 3
 ~ careerActive = false
