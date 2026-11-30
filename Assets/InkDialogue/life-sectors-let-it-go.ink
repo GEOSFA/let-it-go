@@ -85,11 +85,16 @@
     ->->careerDetachTry2.which_desk_do_you_think_it_is
 * [I was thinking what my future would look like somewhere else]
     ->->careerDetachTry2.and_
+    
 = detach_career_try_3
-{responder == "Familiar Voice":{familiarTxt}<>}This is the career node 3
+{responder == "Familiar Voice":{familiarTxt}<>}Ok... Career again. Let's empty our mind, one last time. What's up ?
 ~ careerActive = false
-+ [BACK TO WHEEL]
-->wheelOfLife
+* [I've been thinking my situation with Uncle Larry]
+    ->careerDetachTry3.what_about_it
+* [I've been thinking why I am not leaving]
+    ->careerDetachTry3.what_did_the_autopsy_showed
+* [I've been thinking about this dream and reality]
+    ->careerDetachTry3.curious_about_this_world
 
 === friendship ===
 #UI: ACTIVE: MainDialogue

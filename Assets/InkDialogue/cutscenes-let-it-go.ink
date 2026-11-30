@@ -410,22 +410,45 @@ I think we help each other
 #ELEMENT: ELEMENT: Work: left
 #ELEMENT: ELEMENT: Work: right
 I think we help each other
-
-
 #ELEMENT: EMOTE: Thinking
 #ELEMENT: ELEMENT: Work: left
 #ELEMENT: ELEMENT: Work: right
 ~ dialogueLabel = "cutscene_speaker"
 ~ cutscene_speaker = "Self"
-// what I think I give
+He needs help with work and I need to make a living
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "Uncle Larry"
 #ELEMENT: CHARACTER: UncleLarry
 #ELEMENT: EMOTE: Thinking
 #ELEMENT: ELEMENT: Work: left
 #ELEMENT: ELEMENT: Work: right
-// what he is actually avoiding
-
+I don't have to interview at all, or worry about employee market standards 
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: Work: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+I am helping family, nobody would sit these many extra hours and this company is providing for the whole family
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+#ELEMENT: CHARACTER: UncleLarry
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: Work: right
+I pay the minimum, plus I don't have to plan ahead or worry about communication. We can always continue the conversation at home
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: Work: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+I am developing my leadership skills, while he worries about keeping the company standing
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+#ELEMENT: CHARACTER: UncleLarry
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: Work: right
+Most of my life is around work anyways, I don't split my time or make a schedule
 #SCENE: LOAD: MainScene
 #CAMERA: SET UP: Player Init
 -> careerDetachTry1.break_all_chains_vs_attached
