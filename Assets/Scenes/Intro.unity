@@ -6460,6 +6460,8 @@ MonoBehaviour:
     imageSprite: {fileID: 21300000, guid: bc4df1ad73a66a74aa18828981c4d8a6, type: 3}
   - type: 13
     imageSprite: {fileID: 21300000, guid: 1bc3faa554b1cab4faa6e27dfcc3230c, type: 3}
+  - type: 14
+    imageSprite: {fileID: 21300000, guid: b6e03a7fbb6ef9c4a9fd112c16503aa3, type: 3}
   elements:
   - type: 0
     imageSprite: {fileID: 21300000, guid: 6c9e8746da7bd524c9695ddf900306cf, type: 3}
@@ -6489,6 +6491,10 @@ MonoBehaviour:
     imageSprite: {fileID: 21300000, guid: db548fc6e9b9cfd43a076fcb4c031703, type: 3}
   - type: 1
     imageSprite: {fileID: 21300000, guid: 4af6618be797bf1478234610e738417b, type: 3}
+  - type: 14
+    imageSprite: {fileID: 21300000, guid: 9636f5b70a0a18641b7fab359d3fda64, type: 3}
+  - type: 15
+    imageSprite: {fileID: 21300000, guid: 9b54d5c0e6a986d41934459a9becf4f5, type: 3}
   characters:
   - type: 0
     imageSprite: {fileID: 21300000, guid: 3860fdcd9a296964d87238c737841826, type: 3}
@@ -6510,6 +6516,8 @@ MonoBehaviour:
     imageSprite: {fileID: 21300000, guid: 8dd0c25d97872d04ea8494212b4b5ba6, type: 3}
   - type: 9
     imageSprite: {fileID: 21300000, guid: edaaf14e08821974a9ff46a20fc733ca, type: 3}
+  - type: 10
+    imageSprite: {fileID: 21300000, guid: 82f548542fa978c46a7eda05cb494886, type: 3}
 --- !u!1 &1952132456
 GameObject:
   m_ObjectHideFlags: 0

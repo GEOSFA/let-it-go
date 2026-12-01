@@ -156,15 +156,21 @@
 ~ dialogueLabel = "responder"
 {->detach_friendship_try_1 | ->detach_friendship_try_2 | ->detach_friendship_try_3}
 = detach_friendship_try_1
-{responder == "Familiar Voice":{familiarTxt}<>}This is the friendship node 1
-+ [BACK TO WHEEL]
-->wheelOfLife
+{responder == "Familiar Voice":{familiarTxt}<>}TFriendship... your current situation doesn't leave much space for it. Between unemployment, Family and  finally working in the Family business, keep in touch with any friends become hard. And as your aquaintaces moved on with their lives, yours pulled into a kind of isolation unable to keep up. Some people just never texted back, others are in your circle but you barely talk or hang out, but I am assuming that after all this, when you hear friendship only one person come in mind.
+* [Yes, It's Nancy !]
+    ->friendshipDetachTry1.how_did_the_two_of_you_reunited
+* [How come she comes up now though ? Nancy and I  reunited during my studies. We used to go to high school together]
+    ->friendshipDetachTry1.how_did_the_two_of_you_reunited
 = detach_friendship_try_2
-{responder == "Familiar Voice":{familiarTxt}<>}This is the friendship node 2
-+ [BACK TO WHEEL]
-->wheelOfLife
+{responder == "Familiar Voice":{familiarTxt}<>}TFriendship troubles ? What is it ?
+* [Come to think of it, I haven't heard from her in a while]
+    ->friendshipDetachTry2.what_do_you_think_she_is_up_to
+* [She hasn't replied in any of my messages again...]
+    ->friendshipDetachTry2.what_do_you_think_she_is_up_to
 = detach_friendship_try_3
-{responder == "Familiar Voice":{familiarTxt}<>}This is the friendship node 3
+{responder == "Familiar Voice":{familiarTxt}<>}Friendship... Where does your mind take you this time ?
 ~ friendshipActive = false
-+ [BACK TO WHEEL]
-->wheelOfLife
+* [I am losing so much time dealing with all this]
+    ->friendshipDetachTry3.devils_advocate
+* [I've been thinking what it would look like if Nancy and I parted ways]
+    ->friendshipDetachTry3.how_far_in_the_future

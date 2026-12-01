@@ -120,7 +120,7 @@ Do you think they did well moving on ?
 * [No]
     ->loveDetachTry1.break_all_chains_vs_attached
 = break_all_chains_vs_attached
-~ currentKnot = "career"
+~ currentKnot = "love"
 ~ dialogueLabel = "responder"
 They let it go, don't you think it's about time you do too ?
     + [It was hidden well, but I no longer wish to carry this on. It's heavy...]

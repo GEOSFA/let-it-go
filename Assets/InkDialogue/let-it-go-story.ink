@@ -6,6 +6,8 @@ INCLUDE cutscenes-let-it-go.ink
 INCLUDE family-let-it-go.ink
 INCLUDE education-let-it-go.ink
 INCLUDE love-let-it-go.ink
+INCLUDE friendship-let-it-go.ink
+
 
 
 

@@ -256,6 +256,176 @@ I met the old timer, they say it's possible ! This is your second chance, don't 
     }
 ->cutscenes
 
+=== friendshipCutscenes ===
+= try1_cutscene1
+~ currentKnot = "friendshipCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Clear
+#ELEMENT: ELEMENT: Clear: left
+#ELEMENT: ELEMENT: Burger: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+So, how are you ?
+#ELEMENT: CHARACTER: Nancy
+#ELEMENT: EMOTE: Happy
+#ELEMENT: ELEMENT: Burger: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+I am good ! It's been so long ! I am so happy we made it work !
+Let's figure out, what we'll get, the waitress is coming.
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Happy
+#ELEMENT: ELEMENT: Burger: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+You travel a lot ! Where was your last travel ?
+#ELEMENT: CHARACTER: Nancy
+#ELEMENT: EMOTE: Happy
+#ELEMENT: ELEMENT: Burger: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+These burgers look delicious ! But they aren't like the ones, I had in Spain ~
+I am on a nutrition plan, but no worries ! I'll call it a cheat day !
+Speaking of healthy habits, I've been going to the gym
+conscistently the last 3 years. 
+#ELEMENT: EMOTE: Proud
+Look at these guns !
+Now, leg days are more active.
+I started hiking. We camped by the lake last weekend, slept there and came back next day.
+#ELEMENT: EMOTE: Happy
+How awesome that is ?!
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Clear
+#ELEMENT: ELEMENT: Burger: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+Coo-
+#ELEMENT: CHARACTER: Nancy
+#ELEMENT: EMOTE: Happy
+#ELEMENT: ELEMENT: Burger: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+Did I showed you my bag ? It's new ! It's travel's agency annual gift ~
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Sad
+#ELEMENT: ELEMENT: Burger: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+You have a busy schedule ... I am in a kind of in a transition
+#ELEMENT: CHARACTER: Nancy
+#ELEMENT: EMOTE: Happy
+#ELEMENT: ELEMENT: Burger: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+It has happened to me in the past ... it's the worse ! I feel so great that I am out of this ~
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Sad
+#ELEMENT: ELEMENT: Burger: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+Right.
+...
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> friendshipDetachTry1.did_you_feel_weird_that_she_wanted_to_meet_you_all_of_a_sudden
+= try3_cutscene1
+~ currentKnot = "friendshipCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: ELEMENT: Clear: left
+#ELEMENT: ELEMENT: Justice: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+I am devoting all my time either to make plans or figure out why the plans don't work
+#ELEMENT: CHARACTER: Voice
+#ELEMENT: EMOTE: Devil
+#ELEMENT: ELEMENT: Justice: left
+#ELEMENT: ELEMENT: Justice: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+You sound like you are losing things.
+So let me be the devil's advocate and ask:
+"What do you gain in comparison to what you lose?"
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Clear
+#ELEMENT: ELEMENT: Justice: left
+#ELEMENT: ELEMENT: Justice: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+#ELEMENT: CHARACTER: Voice
+#ELEMENT: EMOTE: Devil
+#ELEMENT: ELEMENT: Justice: left
+#ELEMENT: ELEMENT: Justice: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+You are losing the minimum time you have to make plans with her
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Sad
+#ELEMENT: ELEMENT: Justice: left
+#ELEMENT: ELEMENT: Justice: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+I am supposed to "gain" quality time with my friend, or at the very least some company
+I lose more time and feeling more drained instead of boosted
+#ELEMENT: CHARACTER: Voice
+#ELEMENT: EMOTE: Devil
+#ELEMENT: ELEMENT: Justice: left
+#ELEMENT: ELEMENT: Justice: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+How would you spend your time if you didn't have plans with Nancy ?
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Clear
+#ELEMENT: ELEMENT: Justice: left
+#ELEMENT: ELEMENT: Justice: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+I would probably try to go back into an old hobby, listen to Uncle Larry nagging in the kitchen...
+At the very least, a walk outside so I am not home
+or even in worse case scenario, finish tasks at work
+If we consider healthier habits, cook a meal, watch a movie or even develop a new skill
+#ELEMENT: CHARACTER: Voice
+#ELEMENT: EMOTE: Devil
+#ELEMENT: ELEMENT: Justice: left
+#ELEMENT: ELEMENT: Justice: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+And would you still do these things alone ?
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Clear
+#ELEMENT: ELEMENT: Justice: left
+#ELEMENT: ELEMENT: Justice: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+Yes !
+#ELEMENT: CHARACTER: Voice
+#ELEMENT: EMOTE: Devil
+#ELEMENT: ELEMENT: Justice: left
+#ELEMENT: ELEMENT: Justice: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+Then why do you wait Nancy by the phone ?
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> friendshipDetachTry1.break_all_chains_vs_attached
+
 === loveCutscenes ===
 = try1_cutscene1
 ~ currentKnot = "loveCutscenes"
@@ -399,7 +569,6 @@ I'll stay here a bit longer.
 #SCENE: LOAD: MainScene
 #CAMERA: SET UP: Player Init
 -> loveDetachTry3.ready_for_relationship_talk
-
 
 === educationCutscenes ===
 = try1_cutscene1

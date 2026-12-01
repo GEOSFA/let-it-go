@@ -81,6 +81,7 @@ public enum EmoteType
     HoldingOn,
     Zombie,
     Roses,
+    Devil,
     Clear
 }
 
@@ -115,5 +116,7 @@ public enum Element2DType
     Roses,
     Tumbleweeds,
     MusicNotes,
+    Burger,
+    Justice,
     Clear
 }
