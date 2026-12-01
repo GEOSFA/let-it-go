@@ -9,6 +9,7 @@
   </tr>
 </table>
 
+https://geosfa.itch.io/let-it-go
 
 **In general the flow runs smoothly and you can play the game with just the mouse, so clicks matter and you might skip dialogue if you press too many times. In some cutscenes there seems to require double clicking, so press once and if it doesn't continue then press again. I wasn't able to fix this small bug (due to game jam time limits)​.**
 
