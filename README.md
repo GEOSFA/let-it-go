@@ -11,19 +11,37 @@ It's a narrative game with branches, between each of 5 life factors: family, car
 
 Hopefully by the end of it, you have some insights to share ! Either way, I would love to hear your feedback ~
 
-Graphics:
-2D Graphics: hand-drawn
-Emotes, Elements & UI sprites by mouse in Krita
-Character sprites in a tablet in Infinite Painter
-3D Graphics were rashly done in Blender
+<uo>
+<li>Graphics:
+  <uo>
+<li>2D Graphics: hand-drawn</li>
+<li>Emotes, Elements & UI sprites by mouse in Krita</li>
+<li>Character sprites in a tablet in Infinite Painter</li>
+<li>3D Graphics were rashly done in Blender</li>
+  </uo>
+  </li>
+  <li>
+    <uo>
 Design & Writing:
-I used Miro with many post its, pen tool and text
-Post it in Miro used to describe the flows between the branches per factor, then Ink (using its own editor Inky) was used with some variables to make the flow work
+<li>I used Miro with many post its, pen tool and text</li>
+<li>Post it in Miro used to describe the flows between the branches per factor, then Ink (using its own editor Inky) was used with some variables to make the flow work</li>
+  </uo>
+    </li>
+  <li>
 Code & Develpment:
-Unity & C#
+    <uo>
+<li>Unity & C#
+    </li>
+      </uo>
+  <li>
+    <uo>
 Audio:
-https://freesound.org/people/Ed_Haa/sounds/717765/
-https://freesound.org/people/finnbuster/sounds/16950/
-https://freesound.org/people/LogicMoon/sounds/710114/
-https://freesound.org/people/bassimat/sounds/865146/
-https://freesound.org/people/that_Finn/sounds/706536/
+<li>https://freesound.org/people/Ed_Haa/sounds/717765/
+<li>https://freesound.org/people/finnbuster/sounds/16950/
+<li>https://freesound.org/people/LogicMoon/sounds/710114/
+<li>https://freesound.org/people/bassimat/sounds/865146/
+     <li> https://freesound.org/people/that_Finn/sounds/706536/
+      </uo>
+    </li>
+
+</uo>
