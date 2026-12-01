@@ -5,18 +5,37 @@
 ~ dialogueLabel = "responder"
 {->detach_family_try_1 | ->detach_family_try_2 | ->detach_family_try_3}
 = detach_family_try_1
-{responder == "Familiar Voice":{familiarTxt}<>}This is the family node 1
-+ [BACK TO WHEEL]
-->wheelOfLife
+{responder == "Familiar Voice":{familiarTxt}<>}Thoughts on your Family... I see.  As a kid, you always considered your relatives a close-knit family. As an adult, that opinion upgraded to maybe far too close, and upon your setback year and your unemployement, it took another turn. You are confused, yet still very involved, living with your family, your mother Loren, aunt Jenny, uncle Larry and your 3 cousins, Alan, Ben and Helen. Meanwhile, you also work at your Uncle's family business now.
+* [I work all day, they are just supporting me with food and some chores around the house]
+    ->familyDetachTry1.time_is_a_serious_issue
+* [It's been a couple transition years, there's no shame to ask for help]
+    ->familyDetachTry1.how_long_are_you_transitioning
+* [They are comfortable with me, maybe far too comfortable... last time I needed some peace and quiet I sat by the train bridge for 3 hours in the middle of the night]
+    ->familyDetachTry1.what_were_they_arguing_about
 = detach_family_try_2
-{responder == "Familiar Voice":{familiarTxt}<>}This is the family node 2
-+ [BACK TO WHEEL]
-->wheelOfLife
+{responder == "Familiar Voice":{familiarTxt}<>}Family again... If you keep returning there must be something that isn't solved. Tell me the first thing that come to mind.
+* [Something it's still heavy]
+    ->familyDetachTry2.why_
+* [You mentioned a desk before, I can't recall... what was on it ? It was the last thing I looked at before I close my eyes]
+    ** [It was a cat plushie with a pink heart]
+        ->familyDetachTry2.who_bought_it
+    ** [my black rectangular backpack, I think I was trying to get in or out my laptop]
+        ->familyDetachTry2.who_bought_it
+    ** [A yellow pottery with white stripe at the bottom in shape of a hive with 2 bees carved on it]
+        ->familyDetachTry2.who_bought_it
+    ** [A keychain with a superhero figure]
+        ->familyDetachTry2.who_bought_it
+* [Where would I go, if I left ?]
+    ->familyDetachTry2.what_are_your_options
 = detach_family_try_3
-{responder == "Familiar Voice":{familiarTxt}<>}This is the family node 3
+{responder == "Familiar Voice":{familiarTxt}<>}Hi Stranger ! Here to discuss Family again ? Ok, let's give it another shot. What's up ?
 ~ familyActive = false
-+ [BACK TO WHEEL]
-->wheelOfLife
+* [I've been thinking that last memory...My mind sometimes believes it was something different]
+    ->familyDetachTry3.how_would_you_describe_the_situation
+* [If what you showed me is true, then what other lies are they hiding ?]
+    ->familyDetachTry3.care_for_an_exploration_in_the_past
+* [We're between dream and reality, and all you show me are bad memories... I want to dream something positive for once !]
+    ->familyDetachTry3.does_your_ideal_situation_include_living_with_your_family
 
 === love ===
 #UI: ACTIVE: MainDialogue

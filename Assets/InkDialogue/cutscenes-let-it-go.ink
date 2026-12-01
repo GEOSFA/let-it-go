@@ -4,6 +4,7 @@
 #STATE: TIMELINE: currentTimelinePoint
 #ELEMENT: ELEMENT: Clear: left
 #ELEMENT: ELEMENT: Clear: right
+#ELEMENT: EMOTE: Clear
 #ELEMENT: CHARACTER: Voice
 {currentTimelinePoint == 1 || currentTimelinePoint == 2 || currentTimelinePoint == -1 || currentTimelinePoint == -2:
     {currentTimelinePoint > 0: ->futureVisit}
@@ -255,6 +256,155 @@ I met the old timer, they say it's possible ! This is your second chance, don't 
     }
 ->cutscenes
 
+=== familyCutscenes ===
+= try1_cutscene1
+~ currentKnot = "familyCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Mother
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Groceries: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Mother"
+It's not that much of a deal to do the groceries once in a while...
+No big deal, I mean we let them stay here.
+I get that they are working, but so does everyone else !
+They act a bit selfish sometimes ...
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> familyDetachTry1.break_all_chains_vs_attached
+
+= try2_cutscene1
+~ currentKnot = "familyCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: UncleLarry
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Angry
+#ELEMENT: ELEMENT: Crafting: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+Still occupying yourself with this ?!
+You are an adult now ! Company needs nothing but professionalism and seriousness !
+Sometimes you act like a child !
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> familyDetachTry2.what_did_the_item_represent_to_them
+= try2_cutscene2
+~ currentKnot = "familyCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: UncleLarry
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: HoldingOn
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: PC: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+They finally accepted that the company is the only way !
+You were right, it was the right call to keep pushing !
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Mother"
+#ELEMENT: CHARACTER: Mother
+#ELEMENT: EMOTE: HoldingOn
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: PC: right
+Thank God, Jenny told me about your money issues ...
+We are a family, plus we can't stay here for free !
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+#ELEMENT: CHARACTER: UncleLarry
+#ELEMENT: EMOTE: HoldingOn
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: PC: right
+Well for a while, your child considered otherwise ...
+Like we didn't have dreams of our own ...
+Eventually you understand that only through close connections you move on !
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Mother"
+#ELEMENT: CHARACTER: Mother
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Night: left
+#ELEMENT: ELEMENT: Water: right
+Eventually you see the only realistic choice life offers you !
+Plus, who is going to take care of us ? as we grow older
+But let's keep it down a bit... They'll be here soon to get their regular night water bottle up to the room
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> familyDetachTry2.care_to_expand_on_this
+
+= try3_cutscene1
+~ currentKnot = "familyCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: UncleLarry
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Happy
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: PC: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+I am so proud of you ! We are family, now we are also work parteners !
+I have no worry of this family's future anymore ! It's now in your hands !
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Work: left
+#ELEMENT: ELEMENT: PC: right
+If he only knew how pressured I felt to take it ... 
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> familyDetachTry1.break_all_chains_vs_attached
+= try3_cutscene2
+~ currentKnot = "familyCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Window: left
+#ELEMENT: ELEMENT: Peace: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+Everything is so quiet...
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> familyDetachTry3.is_this_something_you_wish_to_experience
+= try3_cutscene3
+~ currentKnot = "familyCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: UncleLarry
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Angry
+#ELEMENT: ELEMENT: Clear: left
+#ELEMENT: ELEMENT: Clear: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Uncle Larry"
+What do you mean you aren't up for any more talk today ?
+I was just trying to have a conversation ...
+We can't even talk in this house anymore
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Mother"
+#ELEMENT: CHARACTER: Mother
+#ELEMENT: EMOTE: Angry
+We weren't lucky enough to have our own space...!
+I think you are a bit oversensitive with the sounds ... 
+We are guests in this house and if you don't like the circumstances you are welcome to find somewhere else to stay !
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> familyDetachTry3.is_this_something_you_wish_to_experience
+
 === careerCutscenes ===
 = try1_cutscene1
 ~ currentKnot = "careerCutscenes"
@@ -307,7 +457,6 @@ Nonsense ! We know our clients by their first name ! It's company's main slogan 
 #SCENE: LOAD: MainScene
 #CAMERA: SET UP: Player Init
 -> careerDetachTry1.break_all_chains_vs_attached
-
 = try2_cutscene2 
 ~ currentKnot = "careerCutscenes"
 #SCENE: LOAD: CutScene
@@ -348,7 +497,6 @@ Smile ! You've been asking for help for months !
 #SCENE: LOAD: MainScene
 #CAMERA: SET UP: Player Init
 -> careerDetachTry2.what_is_wrong_with_barbara
-
 = try2_cutscene3 
 ~ currentKnot = "careerCutscenes"
 #SCENE: LOAD: CutScene
