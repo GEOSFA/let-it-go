@@ -82,9 +82,9 @@
 * [Something feels off with my choice]
     ->careerDetachTry2.stuck_in_the_past
 * [You said I fell asleep on my desk again, I must be tired]
-    ->->careerDetachTry2.which_desk_do_you_think_it_is
+    ->careerDetachTry2.which_desk_do_you_think_it_is
 * [I was thinking what my future would look like somewhere else]
-    ->->careerDetachTry2.and_
+    ->careerDetachTry2.and_
     
 = detach_career_try_3
 {responder == "Familiar Voice":{familiarTxt}<>}Ok... Career again. Let's empty our mind, one last time. What's up ?

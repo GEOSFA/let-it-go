@@ -285,7 +285,7 @@ What are they thinking ? What do they need the days off for ? I already gave the
 #ELEMENT: ELEMENT: Clear: right
 ~ dialogueLabel = "cutscene_speaker"
 ~ cutscene_speaker = "Self"
-I did some reasearch, and it seems like most companies nowadays are getting CRMs.
+I did some reasearch, and it seems like most companies nowadays are getting CRMs
 ~ dialogueLabel = "cutscene_responder"
 ~ cutscene_responder = "Uncle Larry"
 #ELEMENT: CHARACTER: UncleLarry
@@ -307,6 +307,7 @@ Nonsense ! We know our clients by their first name ! It's company's main slogan 
 #SCENE: LOAD: MainScene
 #CAMERA: SET UP: Player Init
 -> careerDetachTry1.break_all_chains_vs_attached
+
 = try2_cutscene2 
 ~ currentKnot = "careerCutscenes"
 #SCENE: LOAD: CutScene
@@ -314,7 +315,6 @@ Nonsense ! We know our clients by their first name ! It's company's main slogan 
 #ELEMENT: CHARACTER: Self
 #UI: ACTIVE: CutsceneDialogue
 #CAMERA: SET UP: Cutscene Init
-#ELEMENT: EMOTE: Clear
 #ELEMENT: ELEMENT: Clear: left
 #ELEMENT: ELEMENT: Clear: right
 ~ dialogueLabel = "cutscene_speaker"
@@ -348,6 +348,7 @@ Smile ! You've been asking for help for months !
 #SCENE: LOAD: MainScene
 #CAMERA: SET UP: Player Init
 -> careerDetachTry2.what_is_wrong_with_barbara
+
 = try2_cutscene3 
 ~ currentKnot = "careerCutscenes"
 #SCENE: LOAD: CutScene
