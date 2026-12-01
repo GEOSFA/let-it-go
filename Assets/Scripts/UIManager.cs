@@ -98,7 +98,7 @@ public class UIManager : MonoBehaviour
             ActivateWheelOfLife(false);
             ActivateBackgroundDialogue(false);
         }
-        else if (knotName.Contains("Visit") || knotName == "careerCutscenes" || knotName == "familyCutscenes" || knotName == "educationCutscenes")
+        else if (knotName.Contains("Visit") || knotName == "careerCutscenes" || knotName == "familyCutscenes" || knotName == "educationCutscenes" || knotName == "loveCutscenes" || knotName == "friendshipCutscenes")
         {
             ActivateBackgroundDialogue(false);
             ActivateMainDialogue(false);
