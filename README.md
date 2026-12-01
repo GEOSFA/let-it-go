@@ -1,4 +1,13 @@
-
+<table>
+  <tr>
+    <td align = "center"><img width="1907" height="1069" alt="screenshot_1" src="https://github.com/user-attachments/assets/e3e3f5fa-9893-4785-8a71-f95799376e7b" />
+  </td>
+    <td align = "center"><img width="1907" height="1069" alt="screenshot_2" src="https://github.com/user-attachments/assets/4de8db82-ddbb-49bc-94c3-080ee5277639" />
+ </td>
+    <td align = "center"> <img width="1907" height="1069" alt="screenshot_3" src="https://github.com/user-attachments/assets/9f1295ca-3d7e-4ec1-93d8-9f63e48ad3d2" />
+ </td>
+  </tr>
+</table>
 
 
 **In general the flow runs smoothly and you can play the game with just the mouse, so clicks matter and you might skip dialogue if you press too many times. In some cutscenes there seems to require double clicking, so press once and if it doesn't continue then press again. I wasn't able to fix this small bug (due to game jam time limits)​.**
