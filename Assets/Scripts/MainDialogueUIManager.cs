@@ -16,6 +16,7 @@ public class MainDialogueUIManager : ChoiceDialogueUIManager
 
     protected override void OnChoiceSelected(int choiceIndex, string choiceTxt)
     {
+        AudioManager.Instance.PlayDialogueSound();
         dialogueTxt.text += "\n" + "Self: " + choiceTxt;
         base.OnChoiceSelected(choiceIndex, choiceTxt);
     }

@@ -50,6 +50,7 @@ public class UIManager : MonoBehaviour
 
         if (continueAction.WasPressedThisFrame())
         {
+            AudioManager.Instance.PlayDialogueSound();
             if (continueBtnIndicationBg != null && continueBtnIndicationBg.gameObject.activeInHierarchy)
             {
                 GameManager.Instance.GetDialogueEvents().Continue();
@@ -73,6 +74,7 @@ public class UIManager : MonoBehaviour
         {
             ActivateCutsceneDialogue(false);
             ActivateBackgroundDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder);
+            AudioManager.Instance.PlayMusic(AudioManager.Instance.GetIntroSound());
         }
         else if (knotName == "wheelOfLife")
         {
@@ -81,6 +83,7 @@ public class UIManager : MonoBehaviour
             ActivateMainDialogue(false);
             timeline.gameObject.SetActive(true);
             ActivateWheelOfLife(true);
+            AudioManager.Instance.PlayMusic(AudioManager.Instance.GetMainGameplaySound());
         }
         else if (knotName == "gameStagnant")
         {
@@ -97,6 +100,7 @@ public class UIManager : MonoBehaviour
             timeline.gameObject.SetActive(false);
             ActivateWheelOfLife(false);
             ActivateBackgroundDialogue(false);
+            AudioManager.Instance.PlayMusic(AudioManager.Instance.GetGrowthSound());
         }
         else if (knotName.Contains("Visit") || knotName == "careerCutscenes" || knotName == "familyCutscenes" || knotName == "educationCutscenes" || knotName == "loveCutscenes" || knotName == "friendshipCutscenes")
         {
@@ -105,6 +109,7 @@ public class UIManager : MonoBehaviour
             timeline.gameObject.SetActive(false);
             ActivateWheelOfLife(false);
             ActivateCutsceneDialogue(true, knotName, dialogueLine, dialogueLabel, speaker, responder, cutResponder, cutSpeaker);
+            AudioManager.Instance.PlayMusic(AudioManager.Instance.GetCutsceneSound());
         }
         else if (knotName == "cutscenes")
         {
