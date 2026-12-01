@@ -29,6 +29,7 @@ It's a **narrative game with branches**, between each of **5 life factors**: fam
 - Emotes, Elements & UI sprites by mouse in [Krita](https://krita.org/en/)
 - Character sprites in a tablet in [Infinite Painter](https://play.google.com/store/apps/details?id=com.brakefield.painter&hl=en)
 - 3D Graphics were rashly done in [Blender](https://www.blender.org/)
+- font: Blackadder ITC in [Krita](https://krita.org/en/)
   
     
 ### Design & Writing:
