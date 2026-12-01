@@ -62,18 +62,43 @@
 ~ dialogueLabel = "responder"
 {->detach_education_try_1 | ->detach_education_try_2 | ->detach_education_try_3}
 = detach_education_try_1
-{responder == "Familiar Voice":{familiarTxt}<>}This is the education node 1
-+ [BACK TO WHEEL]
-->wheelOfLife
+{responder == "Familiar Voice":{familiarTxt}<>}Education... Back in Uni ! It's been a while since you were there. You passed from unemployment to an opportunity in the family business, while moving back home with them. Why now? Those were ... times
+* [good]
+    ->educationDetachTry1.suprisingly_aware_you_are
+* [I am trying to forget]
+    ->educationDetachTry1.suprisingly_aware_you_are
+* [...]
+    ->educationDetachTry1.far_too_long_to_remember
 = detach_education_try_2
-{responder == "Familiar Voice":{familiarTxt}<>}This is the education node 2
-+ [BACK TO WHEEL]
-->wheelOfLife
+{responder == "Familiar Voice":{familiarTxt}<>}More thoughts on the Education System ? I thought student years were a closed chapter for you. I am all ears, don't worry !
+* [I've been thinking about my thesis]
+    ->educationDetachTry2.what_about_it_
+* [It's the reference of the desk that got me ...]
+    ->educationDetachTry2.what_were_you_really_doing_at_your_desk
+* [How did I even decide to go in that field of study ?]
+    ** [I realized it was an interest of mine, growing up]
+        ->educationDetachTry2.any_regrets
+    ** [Someone else picked it for me]
+        ->educationDetachTry2.any_regrets
+    ** [It was what I wanted to be since I was little]
+        ->educationDetachTry2.any_regrets
+    ** [Field of high demand in the market at that time]
+        ->educationDetachTry2.any_regrets
+    ** [Knowledge was what I was seeking, never thought of it as a career]
+        ->educationDetachTry2.any_regrets
+    ** [I wasn't accepted in my first choice and ended up there]
+        ->educationDetachTry2.any_regrets
+    ** [I like to play with my luck , gambled my options, destiny picked it for me]
+        ->educationDetachTry2.any_regrets
 = detach_education_try_3
-{responder == "Familiar Voice":{familiarTxt}<>}This is the education node 3
+{responder == "Familiar Voice":{familiarTxt}<>}Ready to unwind any last thoughts on Education ?
 ~ educationActive = false
-+ [BACK TO WHEEL]
-->wheelOfLife
+* [I've been thinking how decissions I took back then brought a domino effect later on]
+    ->educationDetachTry3.how_did_your_actions_back_then
+* [I've been thinking about the guy from my class]
+    ->educationDetachTry3.where_is_your_classmate_now
+* [It's not about Education, I've been thinking why the Realm is spawned when I am at my desk ?]
+    ->educationDetachTry3.you_spend_most_of_your_time_there_triggered_armchair
 
 === career ===
 #UI: ACTIVE: MainDialogue

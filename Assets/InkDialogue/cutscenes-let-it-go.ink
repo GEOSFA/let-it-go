@@ -256,6 +256,98 @@ I met the old timer, they say it's possible ! This is your second chance, don't 
     }
 ->cutscenes
 
+=== educationCutscenes ===
+= try1_cutscene1
+~ currentKnot = "educationCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Desk: left
+#ELEMENT: ELEMENT: Night: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> educationDetachTry1.what_did_you_see
+
+= try2_cutscene1
+~ currentKnot = "educationCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: PC: left
+#ELEMENT: ELEMENT: Night: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+#ELEMENT: CHARACTER: TopClassGuy
+#ELEMENT: EMOTE: Thinking
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Top Class Guy"
+...
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Thinking
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+#ELEMENT: CHARACTER: TopClassGuy
+#ELEMENT: EMOTE: Done
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Top Class Guy"
+Done !
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Confused
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+#ELEMENT: CHARACTER: TopClassGuy
+#ELEMENT: EMOTE: Done
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Top Class Guy"
+Done !
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Confused
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+#ELEMENT: CHARACTER: TopClassGuy
+#ELEMENT: EMOTE: Done
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = "Top Class Guy"
+Done !
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Confused
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+In Progress...?
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> educationDetachTry2.do_you_think_he_was_smarter_and_better
+
+= try3_cutscene1
+~ currentKnot = "educationCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Voice
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Roses
+#ELEMENT: ELEMENT: Roses: left
+#ELEMENT: ELEMENT: Night: right
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+...
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> educationDetachTry3.beyond_the_roses
+
 === familyCutscenes ===
 = try1_cutscene1
 ~ currentKnot = "familyCutscenes"

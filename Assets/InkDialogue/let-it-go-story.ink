@@ -4,6 +4,8 @@ INCLUDE life-sectors-let-it-go.ink
 INCLUDE career-let-it-go.ink
 INCLUDE cutscenes-let-it-go.ink
 INCLUDE family-let-it-go.ink
+INCLUDE education-let-it-go.ink
+
 
 
 === mainScene ===

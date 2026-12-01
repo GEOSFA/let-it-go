@@ -106,7 +106,7 @@ Help comes with strings attached ?
     ~ stagGrowthVal = 0.5
     ~ currentTimelinePoint += stagGrowthVal
     ~ chain = "neck"
-    ~ atLeastOneChainBrokeCar = true
+    ~ atLeastOneChainBrokeFam = true
     #CAMERA: SET UP: Family Init
     #ANIMATION: Family: Neck
     ->cutscenes
@@ -132,6 +132,7 @@ What do you wish to do ?
     #ANIMATION: Family: None
     ->cutscenes
     
+
 === familyDetachTry2 ===
 = why_
 ~ currentKnot = "family"
