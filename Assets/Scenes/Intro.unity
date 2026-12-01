@@ -6310,6 +6310,8 @@ MonoBehaviour:
     imageSprite: {fileID: 21300000, guid: 10015e2088148374da92e3b4d67e6d94, type: 3}
   - type: 12
     imageSprite: {fileID: 21300000, guid: bc4df1ad73a66a74aa18828981c4d8a6, type: 3}
+  - type: 13
+    imageSprite: {fileID: 21300000, guid: 1bc3faa554b1cab4faa6e27dfcc3230c, type: 3}
   elements:
   - type: 0
     imageSprite: {fileID: 21300000, guid: 6c9e8746da7bd524c9695ddf900306cf, type: 3}
@@ -6321,6 +6323,20 @@ MonoBehaviour:
     imageSprite: {fileID: 21300000, guid: a0ad9f9947b441a4e96e36bdadfe152b, type: 3}
   - type: 13
     imageSprite: {fileID: 21300000, guid: 064bb9b70716aeb48814f18ba6776855, type: 3}
+  - type: 7
+    imageSprite: {fileID: 21300000, guid: f08edc3c0df17be4f8e53bf66d8ca106, type: 3}
+  - type: 8
+    imageSprite: {fileID: 21300000, guid: f4c03875c9f7c9449a23d958041dedd0, type: 3}
+  - type: 9
+    imageSprite: {fileID: 21300000, guid: da389abadab090a4199128e524c2bb2e, type: 3}
+  - type: 10
+    imageSprite: {fileID: 21300000, guid: 5c60321b22fab5748a70e9131f8d5ecc, type: 3}
+  - type: 11
+    imageSprite: {fileID: 21300000, guid: 3cf8633c7b99c2e4091ad48b50cc0b0c, type: 3}
+  - type: 12
+    imageSprite: {fileID: 21300000, guid: 503c84369928ef248921289ecca875a5, type: 3}
+  - type: 13
+    imageSprite: {fileID: 21300000, guid: f014786e46349f84785959d0070b2818, type: 3}
   characters:
   - type: 0
     imageSprite: {fileID: 21300000, guid: 3860fdcd9a296964d87238c737841826, type: 3}
