@@ -256,6 +256,151 @@ I met the old timer, they say it's possible ! This is your second chance, don't 
     }
 ->cutscenes
 
+=== loveCutscenes ===
+= try1_cutscene1
+~ currentKnot = "loveCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Clear: left
+#ELEMENT: ELEMENT: DateSign: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> loveDetachTry1.who_is_that
+
+= try2_cutscene1
+~ currentKnot = "loveCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Clear: left
+#ELEMENT: ELEMENT: Tumbleweeds: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+#ELEMENT: CHARACTER: Voice
+#ELEMENT: EMOTE: Tumbleweeds
+#ELEMENT: ELEMENT: Clear: right
+#ELEMENT: ELEMENT: Tumbleweeds: left
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+...
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Tumbleweeds
+#ELEMENT: ELEMENT: Clear: left
+#ELEMENT: ELEMENT: Tumbleweeds: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+#ELEMENT: CHARACTER: Voice
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Clear: right
+#ELEMENT: ELEMENT: Tumbleweeds: left
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+...
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> loveDetachTry2.what_did_you_see
+
+= try3_cutscene1
+~ currentKnot = "loveCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: MusicNotes: left
+#ELEMENT: ELEMENT: Armchair: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+#ELEMENT: CHARACTER: Voice
+#ELEMENT: EMOTE: Confused
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+Is this Greek ?
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Thinking
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+#ELEMENT: CHARACTER: Voice
+#ELEMENT: EMOTE: Confused
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+Do you even like this kind of music ?
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Angry
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+I am trying out new things ...
+#ELEMENT: CHARACTER: Voice
+#ELEMENT: EMOTE: Sad
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+I couldn't tell for sure, that it was you ...
+You don't look like yourself.
+It was really the last drop, wasn't it ?
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Sad
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+I am moving on ...
+#ELEMENT: CHARACTER: Voice
+#ELEMENT: EMOTE: SecondChance
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+Then they aren't welcomed here !
+#ELEMENT: CHARACTER: Self
+#ELEMENT: EMOTE: Clear
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+They aren't going to come anyways. In their version of the Realm, they are probably they hurt ones. I wouldn't join either.
+#ELEMENT: CHARACTER: Voice
+#ELEMENT: EMOTE: SecondChance
+~ dialogueLabel = "cutscene_responder"
+~ cutscene_responder = responder
+Getting your energy back already?
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: MusicNotes: left
+#ELEMENT: ELEMENT: Armchair: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+No...
+I'll stay here a bit longer.
+...
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> loveDetachTry1.break_all_chains_vs_attached
+= try3_cutscene3
+~ currentKnot = "loveCutscenes"
+#SCENE: LOAD: CutScene
+#ELEMENT: EMOTE: Clear
+#ELEMENT: CHARACTER: Self
+#UI: ACTIVE: CutsceneDialogue
+#CAMERA: SET UP: Cutscene Init
+#ELEMENT: EMOTE: Thinking
+#ELEMENT: ELEMENT: Roses: left
+#ELEMENT: ELEMENT: Armchair: right
+~ dialogueLabel = "cutscene_speaker"
+~ cutscene_speaker = "Self"
+...
+#SCENE: LOAD: MainScene
+#CAMERA: SET UP: Player Init
+-> loveDetachTry3.ready_for_relationship_talk
+
+
 === educationCutscenes ===
 = try1_cutscene1
 ~ currentKnot = "educationCutscenes"

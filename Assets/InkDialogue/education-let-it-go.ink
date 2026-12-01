@@ -157,6 +157,7 @@ Has your view on what success and progress mean changed ?
     #ANIMATION: Education: None
     ->cutscenes
     
+
 === educationDetachTry2 ===
 = what_about_it_
 ~ currentKnot = "education"

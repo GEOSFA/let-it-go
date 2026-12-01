@@ -80,6 +80,7 @@ public enum EmoteType
     Thinking,
     HoldingOn,
     Zombie,
+    Roses,
     Clear
 }
 
@@ -104,15 +105,15 @@ public enum Element2DType
     Window,
     PC,
     Desk,
-    KitchenTable,
     DateSign,
-    FlowerGive,
-    Cactus,
-    Lily,
-    Sunflower,
-    Rose,
-    Passiflora,
     Work,
     Groceries,
+    Crafting,
+    Night,
+    Water,
+    Peace,
+    Roses,
+    Tumbleweeds,
+    MusicNotes,
     Clear
 }

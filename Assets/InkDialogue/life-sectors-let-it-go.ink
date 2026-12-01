@@ -43,18 +43,28 @@
 ~ dialogueLabel = "responder"
 {->detach_love_try_1 | ->detach_love_try_2 | ->detach_love_try_3}
 = detach_love_try_1
-{responder == "Familiar Voice":{familiarTxt}<>}This is the love node 1
-+ [BACK TO WHEEL]
-->wheelOfLife
+{responder == "Familiar Voice":{familiarTxt}<>}Love... your current situation doesn't leave much space for it. Between unemployment, Family and Family business, let's just say, I am suprised you remember it exist as part of life. What caused just deep undiging in your single life ?
+* [The absence of it probably]
+    ->loveDetachTry1.so_i_assume_there_was_a_time_love_was_in_interests
+* [My mind obviously goes to the least of my current problems ... defense mechanism against reality]
+    ->loveDetachTry1.what_do_you_think_is_more_important_than_that
+* [You said we are between dream and reality, let's just say I prefer to dream. I had enough of reality]
+    ->loveDetachTry1.so_i_assume_there_was_a_time_love_was_in_interests
+* [Anything unresolved eventually will come up]
+    ->loveDetachTry1.so_i_assume_there_was_a_time_love_was_in_interests
 = detach_love_try_2
-{responder == "Familiar Voice":{familiarTxt}<>}This is the love node 2
-+ [BACK TO WHEEL]
-->wheelOfLife
+{responder == "Familiar Voice":{familiarTxt}<>}Love... The wheel is definetely turning ! Let's cut to the chase. What followed Kai's events ?
+* [A series of unfortunate events]
+    ->loveDetachTry2.next_try_sam
+* [Just quiet]
+    ->loveDetachTry2.no_crushes_no_flirting
 = detach_love_try_3
-{responder == "Familiar Voice":{familiarTxt}<>}This is the love node 3
+{responder == "Familiar Voice":{familiarTxt}<>}You look terrible ! Don't worry, I promise we'll explore Love one last time !
 ~ loveActive = false
-+ [BACK TO WHEEL]
-->wheelOfLife
+* [Fine ! One last time ? Let's undig everything. Show me !]
+    ->loveCutscenes.try3_cutscene1
+* [... What did you say ? I wasn't listening. Roses on the Realm are so pretty]
+    ->loveDetachTry3.you_are_not_up_for_relationship_talk
 
 === education ===
 #UI: ACTIVE: MainDialogue
